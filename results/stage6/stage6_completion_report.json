@@ -1,0 +1,128 @@
+{
+  "stage": 6,
+  "generated_utc": "2026-11-19T18:26:28.809535+00:00",
+  "status": "PASS",
+  "checks_passed": 18,
+  "checks_total": 18,
+  "checks": [
+    {
+      "name": "SCA config and spatial-then-channel order",
+      "passed": true,
+      "details": "NAFNetSCAConfig(backbone=NAFNetConfig(input_channels=3, output_channels=3, width=32, encoder_blocks=(1, 1, 1, 28), middle_blocks=1, decoder_blocks=(1, 1, 1, 1), dw_expand=2, ffn_expand=2, dropout_rate=0.0), spatial_attention_enabled=True, spatial_attention_kernel=7, channel_attention_enabled=True, attention_type='se', reduction_ratio=16, attention_placement='after_each_nafblock')"
+    },
+    {
+      "name": "Combined attention shapes, finite bounded weights, gradients and varied inputs",
+      "passed": true,
+      "details": "3 synthetic shapes/batch sizes passed"
+    },
+    {
+      "name": "CPU initialization and parameter counts",
+      "passed": true,
+      "details": "params={'nafnet_parameters': 17111907, 'nafnet_sa_parameters': 17115471, 'nafnet_ca_parameters': 17396527, 'nafnet_sca_parameters': 17400091}; combined gates=36"
+    },
+    {
+      "name": "Original NAFBlock SCA remains",
+      "passed": true,
+      "details": "36 backbone NAFBlocks"
+    },
+    {
+      "name": "CPU forward finite and shape preserving",
+      "passed": true,
+      "details": "(1, 3, 256, 256)"
+    },
+    {
+      "name": "Odd dimensions and batch-2 CPU input",
+      "passed": true,
+      "details": "(2, 3, 255, 257)"
+    },
+    {
+      "name": "Original baseline checkpoint maps to backbone",
+      "passed": true,
+      "details": "Backbone loaded; new attention parameters remain independently initialized"
+    },
+    {
+      "name": "CUDA and RTX 4050 detected",
+      "passed": true,
+      "details": "NVIDIA GeForce RTX 4050 Laptop GPU; VRAM=6438780928; CUDA runtime=12.6"
+    },
+    {
+      "name": "NAFNet CUDA batch-1 256x256 forward",
+      "passed": true,
+      "details": "(1, 3, 256, 256)"
+    },
+    {
+      "name": "NAFNet-SA CUDA batch-1 256x256 forward",
+      "passed": true,
+      "details": "(1, 3, 256, 256)"
+    },
+    {
+      "name": "NAFNet-CA CUDA batch-1 256x256 forward",
+      "passed": true,
+      "details": "(1, 3, 256, 256)"
+    },
+    {
+      "name": "NAFNet-SCA CUDA batch-1 256x256 forward",
+      "passed": true,
+      "details": "(1, 3, 256, 256)"
+    },
+    {
+      "name": "SCA CUDA backward and finite gradients",
+      "passed": true,
+      "details": "peak allocated=1163202048; reserved=1224736768"
+    },
+    {
+      "name": "NAFNet comparative CUDA benchmark",
+      "passed": true,
+      "details": "27.77 ms"
+    },
+    {
+      "name": "NAFNet-SA comparative CUDA benchmark",
+      "passed": true,
+      "details": "29.28 ms"
+    },
+    {
+      "name": "NAFNet-CA comparative CUDA benchmark",
+      "passed": true,
+      "details": "31.00 ms"
+    },
+    {
+      "name": "NAFNet-SCA comparative CUDA benchmark",
+      "passed": true,
+      "details": "36.01 ms"
+    },
+    {
+      "name": "Architecture and internal attention visualizations",
+      "passed": true,
+      "details": "PNG diagrams/features saved; synthetic only"
+    }
+  ],
+  "details": {
+    "nafnet_parameters": 17111907,
+    "nafnet_sa_parameters": 17115471,
+    "nafnet_ca_parameters": 17396527,
+    "nafnet_sca_parameters": 17400091,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_vram_bytes": 6438780928,
+    "torch_cuda_runtime": "12.6",
+    "nafnet_sca_train_peak_allocated_bytes": 1163202048,
+    "nafnet_sca_train_peak_reserved_bytes": 1224736768,
+    "nafnet_cuda_forward_ms": 27.77003333903849,
+    "nafnet_cuda_peak_allocated_bytes": 155232768,
+    "nafnet_cuda_peak_reserved_bytes": 207618048,
+    "nafnet_sa_cuda_forward_ms": 29.276966670295224,
+    "nafnet_sa_cuda_peak_allocated_bytes": 155269632,
+    "nafnet_sa_cuda_peak_reserved_bytes": 207618048,
+    "nafnet_ca_cuda_forward_ms": 30.99810000276193,
+    "nafnet_ca_cuda_peak_allocated_bytes": 156389888,
+    "nafnet_ca_cuda_peak_reserved_bytes": 207618048,
+    "nafnet_sca_cuda_forward_ms": 36.01179999532178,
+    "nafnet_sca_cuda_peak_allocated_bytes": 226083328,
+    "nafnet_sca_cuda_peak_reserved_bytes": 281018368
+  },
+  "limitations": [
+    "Synthetic inputs only; no GoPro images used.",
+    "No model training, PSNR/SSIM, or image-quality conclusions.",
+    "CUDA timings are synthetic architecture benchmarks at batch 1 and 256x256.",
+    "Original checkpoint loads only matching baseline backbone weights; added attention gates require independent parameters."
+  ]
+}

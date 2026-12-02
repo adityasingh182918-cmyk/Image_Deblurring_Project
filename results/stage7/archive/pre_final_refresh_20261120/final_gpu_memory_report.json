@@ -1,0 +1,12 @@
+{
+  "samples": 954,
+  "gpu_utilization_mean_percent": 71.79769392033543,
+  "gpu_utilization_peak_percent": 100,
+  "vram_mean_mib": 5811.251572327044,
+  "vram_peak_mib": 5908.0,
+  "gpu_temperature_peak_c": 68,
+  "gpu_power_mean_w": 35.48931865828092,
+  "available_ram_min_gib": 0.014476776123046875,
+  "available_ram_mean_gib": 3.4341081943152085,
+  "raw_samples": "results\\training\\experiments\\nafnet_sca_final_20261120_run02\\logs\\resource_monitor.jsonl"
+}

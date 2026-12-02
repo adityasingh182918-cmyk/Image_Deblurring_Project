@@ -1,0 +1,51 @@
+{
+  "utc": "2026-11-19T22:09:13.136431+00:00",
+  "gpu": {
+    "utilization_percent": 0,
+    "memory_total_mib": 6141.0,
+    "memory_used_mib": 0.0,
+    "temperature_c": 37,
+    "power_w": 1.47
+  },
+  "cuda_available": true,
+  "cuda_device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "checks": {
+    "baseline_is_trained_NAFNet": {
+      "passed": true,
+      "epoch": 4,
+      "global_step": 1728,
+      "validation_psnr_db": 25.385967661362717,
+      "optimizer_state_present": true,
+      "scheduler_state_present": true
+    },
+    "strict_backbone_key_match": {
+      "passed": true,
+      "backbone_keys": 664,
+      "attention_modules": 36,
+      "attention_parameter_count": 288184,
+      "attention_initialization": "fresh deterministic PyTorch initialization"
+    },
+    "dataset_split": {
+      "passed": true,
+      "training_pairs": 1725,
+      "validation_pairs": 378,
+      "official_test_pairs_excluded": 1111
+    },
+    "fresh_training_state": {
+      "passed": true,
+      "optimizer": "AdamW fresh",
+      "scheduler": "Cosine 12960 steps fresh",
+      "baseline_optimizer_scheduler_not_reused": true
+    },
+    "independent_experiment": {
+      "passed": true,
+      "experiment_id": "nafnet_sca_final_20261120_run02",
+      "path": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_final_20261120_run02",
+      "prior_scratch_attempt_preserved": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01"
+    }
+  },
+  "cuda_memory": {
+    "free_bytes": 5319426048,
+    "total_bytes": 6438780928
+  }
+}

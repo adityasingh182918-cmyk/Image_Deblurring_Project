@@ -1,0 +1,111 @@
+{
+  "created_utc": "2026-11-19T17:57:58.640636+00:00",
+  "overall_pass": true,
+  "checks": [
+    {
+      "name": "Official GoPro width-32 architecture settings",
+      "passed": true,
+      "details": "NAFNetConfig(input_channels=3, output_channels=3, width=32, encoder_blocks=(1, 1, 1, 28), middle_blocks=1, decoder_blocks=(1, 1, 1, 1), dw_expand=2, ffn_expand=2, dropout_rate=0.0)"
+    },
+    {
+      "name": "CPU model initialization",
+      "passed": true,
+      "details": "17,111,907 total parameters; 17,111,907 trainable"
+    },
+    {
+      "name": "CPU forward on GoPro patch",
+      "passed": true,
+      "details": "input=(1, 3, 256, 256), output=(1, 3, 256, 256), 0.242s"
+    },
+    {
+      "name": "Padding and original-size restoration",
+      "passed": true,
+      "details": "input=(1, 3, 255, 257), output=(1, 3, 255, 257), factor=16"
+    },
+    {
+      "name": "Full-resolution CPU forward",
+      "passed": true,
+      "details": "synthetic 720x1280 input -> (1, 3, 720, 1280) in 4.77s; no resize"
+    },
+    {
+      "name": "No proposed attention modules",
+      "passed": true,
+      "details": "forbidden module classes found: none; original NAFBlock SCA remains"
+    },
+    {
+      "name": "CUDA model initialization",
+      "passed": true,
+      "details": "NVIDIA GeForce RTX 4050 Laptop GPU; 17,111,907 parameters"
+    },
+    {
+      "name": "CUDA forward on batch-1 GoPro patch",
+      "passed": true,
+      "details": "input=(1, 3, 256, 256), output=(1, 3, 256, 256)"
+    },
+    {
+      "name": "CUDA backward with synthetic loss",
+      "passed": true,
+      "details": "L1 loss=1.178459; backward completed"
+    },
+    {
+      "name": "Finite CUDA gradients",
+      "passed": true,
+      "details": "664 parameter tensors have finite gradients"
+    }
+  ],
+  "details": {
+    "environment": {
+      "python": "3.13.17",
+      "pytorch": "2.14.1+cu126",
+      "torch_cuda_runtime": "12.6",
+      "cuda_available": true,
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "gpu_vram_bytes": 6438780928
+    },
+    "architecture": {
+      "input_channels": 3,
+      "output_channels": 3,
+      "width": 32,
+      "encoder_blocks": [
+        1,
+        1,
+        1,
+        28
+      ],
+      "middle_blocks": 1,
+      "decoder_blocks": [
+        1,
+        1,
+        1,
+        1
+      ],
+      "dw_expand": 2,
+      "ffn_expand": 2,
+      "dropout_rate": 0.0,
+      "padding_factor": 16
+    },
+    "parameter_count": 17111907,
+    "trainable_parameter_count": 17111907,
+    "cpu_forward_seconds_256": 0.24226769999950193,
+    "full_resolution_cpu_seconds": 4.766300799994497,
+    "full_resolution_shape": [
+      1,
+      3,
+      720,
+      1280
+    ],
+    "peak_gpu_memory_allocated_bytes": 1034051584,
+    "peak_gpu_memory_reserved_bytes": 1098907648,
+    "cuda_test_patch_shape": [
+      1,
+      3,
+      256,
+      256
+    ]
+  },
+  "limitations": [
+    "Synthetic inputs only; no GoPro images or pretrained weights were loaded.",
+    "No optimizer, training loop, or model training was started.",
+    "This is the original NAFNet baseline; Spatial Attention and proposed external Channel Attention are not implemented."
+  ]
+}

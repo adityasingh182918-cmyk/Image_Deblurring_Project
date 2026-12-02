@@ -1,0 +1,128 @@
+{
+  "stage": "7C-safe-stop",
+  "generated_utc": "2026-11-19T19:44:10.865347+00:00",
+  "status": "STOPPED_AT_USER_REQUEST",
+  "stop_condition": "Waited until NAFNet epoch 4 validation and checkpoint writes completed, then interrupted during epoch 5 training; no validation pass was interrupted.",
+  "epoch5_progress_at_interrupt": {
+    "batches_observed_complete": 150,
+    "batches_total": 432,
+    "checkpointed": false,
+    "note": "In-memory updates from the incomplete epoch were not checkpointed; resume point remains epoch 4."
+  },
+  "official_test_used": false,
+  "preserved_configuration": true,
+  "models": {
+    "NAFNet": {
+      "status": "PARTIAL_STOPPED",
+      "epochs_completed": 4,
+      "global_step_checkpointed": 1728,
+      "best_epoch": 4,
+      "best_validation_psnr": 25.385967661362717,
+      "best_validation_ssim": 0.770827382014542,
+      "best_validation_loss": -25.38488510172203,
+      "latest_checkpoint": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet\\latest.pt",
+      "latest_checkpoint_epoch": 4,
+      "best_checkpoint": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet\\best_psnr.pt",
+      "best_checkpoint_epoch": 4,
+      "metrics_log": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet\\metrics.jsonl",
+      "lr_history": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet\\learning_rate_history.json",
+      "config_snapshot": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet\\training_config_snapshot.json",
+      "cumulative_completed_epoch_duration_seconds": 1886.7691741999588,
+      "peak_allocated_gpu_bytes": 4075415552,
+      "peak_reserved_gpu_bytes": 5807013888,
+      "completed_epoch_metrics": [
+        {
+          "epoch": 1,
+          "global_step": 432,
+          "training_loss": -26.682828903198242,
+          "validation_loss": -24.99172766246493,
+          "psnr": 24.993176150837133,
+          "ssim": 0.7628916326180968,
+          "images": 378,
+          "learning_rate": 0.000993844785880539,
+          "epoch_duration_seconds": 467.03788649998023,
+          "peak_allocated_gpu_bytes": 4075415552,
+          "peak_reserved_gpu_bytes": 5807013888
+        },
+        {
+          "epoch": 2,
+          "global_step": 864,
+          "training_loss": -27.141510009765625,
+          "validation_loss": -25.173538959846294,
+          "psnr": 25.176879205367825,
+          "ssim": 0.7675625388584439,
+          "images": 378,
+          "learning_rate": 0.000975530705321762,
+          "epoch_duration_seconds": 443.00267039999017,
+          "peak_allocated_gpu_bytes": 4075415552,
+          "peak_reserved_gpu_bytes": 5807013888
+        },
+        {
+          "epoch": 3,
+          "global_step": 1296,
+          "training_loss": -27.374361038208008,
+          "validation_loss": -25.303106540094607,
+          "psnr": 25.30429195758294,
+          "ssim": 0.7705805855137962,
+          "images": 378,
+          "learning_rate": 0.0009455087117679744,
+          "epoch_duration_seconds": 446.6733145999897,
+          "peak_allocated_gpu_bytes": 4075415552,
+          "peak_reserved_gpu_bytes": 5807013888
+        },
+        {
+          "epoch": 4,
+          "global_step": 1728,
+          "training_loss": -27.358001708984375,
+          "validation_loss": -25.38488510172203,
+          "psnr": 25.385967661362717,
+          "ssim": 0.770827382014542,
+          "images": 378,
+          "learning_rate": 0.0009045180463377549,
+          "epoch_duration_seconds": 530.0553026999987,
+          "peak_allocated_gpu_bytes": 4075415552,
+          "peak_reserved_gpu_bytes": 5807013888
+        }
+      ]
+    },
+    "nafnet_sa": {
+      "status": "NOT_STARTED",
+      "epochs_completed": 0,
+      "latest_checkpoint": null,
+      "best_checkpoint": null,
+      "output_directory": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet_sa"
+    },
+    "nafnet_ca": {
+      "status": "NOT_STARTED",
+      "epochs_completed": 0,
+      "latest_checkpoint": null,
+      "best_checkpoint": null,
+      "output_directory": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet_ca"
+    },
+    "nafnet_sca": {
+      "status": "NOT_STARTED",
+      "epochs_completed": 0,
+      "latest_checkpoint": null,
+      "best_checkpoint": null,
+      "output_directory": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet_sca"
+    }
+  },
+  "errors_and_follow_up": [
+    {
+      "type": "Checkpoint resume restore issue recorded by run report",
+      "details": "A resume attempt reported TypeError: RNG state must be a torch.ByteTensor. The saved CPU RNG tensor is being remapped to CUDA when load_checkpoint uses map_location=device. No training configuration was changed; resume code was not modified during this stop request.",
+      "checkpoint_integrity": "Latest and best checkpoints were independently loaded on CPU and both report epoch 4 / global step 1728."
+    }
+  ],
+  "system_state": {
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_allocated_after_stop_bytes": 0
+  },
+  "notes": [
+    "The original results/stage7/stage7c_training_report.md/json were preserved; this supplementary report cross-checks checkpoint and epoch-log contents because the aggregate runner report was stale after interruption.",
+    "No other model was started automatically.",
+    "No official test image or split was used.",
+    "No architecture or training configuration was modified."
+  ]
+}

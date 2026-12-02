@@ -1,0 +1,137 @@
+{
+  "experiment_id": "nafnet_sca_scratch_30ep_20261120_run01",
+  "created_utc": "2026-11-19T19:46:37.224676+00:00",
+  "model_name": "NAFNet-SCA",
+  "model_config": "configs/nafnet_gopro_width32_sca.json",
+  "architecture": {
+    "input_channels": 3,
+    "output_channels": 3,
+    "width": 32,
+    "encoder_blocks": [
+      1,
+      1,
+      1,
+      28
+    ],
+    "middle_blocks": 1,
+    "decoder_blocks": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "spatial_attention": true,
+    "spatial_kernel": 7,
+    "channel_attention": "SE",
+    "reduction_ratio": 16
+  },
+  "initialization": {
+    "mode": "scratch",
+    "pretrained_checkpoint": null,
+    "reason": "No full NAFNet-SCA checkpoint exists. Available .pt files are NAFNet baseline checkpoints only; they are not loaded."
+  },
+  "resume": {
+    "enabled": false,
+    "source_checkpoint": null,
+    "optimizer_state": "fresh",
+    "scheduler_state": "fresh"
+  },
+  "training": {
+    "dataset_root": "GOPRO_Large",
+    "split_manifest": "data/splits/sequence_splits.json",
+    "training_split_key": "training_sequences",
+    "validation_split_key": "validation_sequences",
+    "training_pairs": 1725,
+    "validation_pairs": 378,
+    "official_test_access": false,
+    "batch_size": 4,
+    "patch_size": 256,
+    "precision": "fp32",
+    "num_workers": 0,
+    "pin_memory": true,
+    "persistent_workers": false,
+    "seed": 42,
+    "deterministic": true,
+    "epochs": 30,
+    "epoch_counter_start": 1,
+    "completed_epochs_at_creation": 0,
+    "steps_per_epoch": 432,
+    "total_steps": 12960,
+    "optimizer": {
+      "type": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.001,
+      "betas": [
+        0.9,
+        0.9
+      ],
+      "eps": 1e-08
+    },
+    "loss": {
+      "type": "psnr",
+      "weight": 1.0,
+      "reduction": "mean",
+      "to_y": false,
+      "mse_epsilon": 1e-08
+    },
+    "scheduler": {
+      "type": "cosine_annealing_per_optimizer_step",
+      "minimum_learning_rate": 1e-07,
+      "warmup_steps": 0,
+      "total_steps": "epochs * ceil(training_pairs / batch_size)",
+      "extension_policy": "continue_from_current_lr_to_min_lr_over_new_remaining_steps",
+      "resolved_total_steps": 12960,
+      "fresh_start": true
+    }
+  },
+  "validation": {
+    "every_epochs": 1,
+    "batch_size": 1,
+    "metrics": [
+      "loss",
+      "psnr",
+      "ssim"
+    ],
+    "best_checkpoint_metric": "psnr",
+    "psnr_data_range": 1.0,
+    "ssim_data_range": 1.0,
+    "clip_predictions_for_metrics": true
+  },
+  "checkpointing": {
+    "save_latest_every_epochs": 1,
+    "save_best_on_validation_psnr": true,
+    "save_rng_state": true,
+    "resume_boundary": "epoch",
+    "latest_filename": "latest.pth",
+    "best_filename": "best_psnr.pth"
+  },
+  "paths": {
+    "experiment_root": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01",
+    "checkpoints": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01\\checkpoints",
+    "logs": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01\\logs",
+    "validation_examples": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01\\validation_examples",
+    "latest_checkpoint": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01\\checkpoints\\latest.pth",
+    "best_checkpoint": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01\\checkpoints\\best_psnr.pth",
+    "epoch_metrics": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01\\logs\\metrics.jsonl",
+    "learning_rate_history": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01\\logs\\learning_rate_history.json"
+  },
+  "old_experiments_preserved": true,
+  "training_started": true,
+  "terminal_progress": {
+    "batch_bar": "NAFNet-SCA epoch X/30",
+    "epoch_summary_fields": [
+      "model",
+      "epoch",
+      "training batches",
+      "training loss",
+      "validation loss",
+      "validation PSNR",
+      "validation SSIM",
+      "epoch duration",
+      "GPU utilization",
+      "allocated/reserved GPU memory",
+      "checkpoint status"
+    ]
+  },
+  "training_started_utc": "2026-11-19T20:01:04.782804+00:00"
+}

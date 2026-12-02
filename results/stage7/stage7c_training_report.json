@@ -1,0 +1,135 @@
+{
+  "stage": "7C",
+  "status": "STOPPED",
+  "started_utc": "2026-11-19T19:30:12.940319+00:00",
+  "model_order": [
+    "NAFNet",
+    "NAFNet-SA",
+    "NAFNet-CA",
+    "NAFNet-SCA"
+  ],
+  "models": {
+    "NAFNet": {
+      "status": "FAILED",
+      "epochs_completed": 2,
+      "output_dir": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet",
+      "epoch_log": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet\\metrics.jsonl",
+      "latest_checkpoint": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet\\latest.pt",
+      "best_checkpoint": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet\\best_psnr.pt",
+      "resume_from": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet\\latest.pt",
+      "duration_seconds": 4.22515869999188,
+      "epoch_metrics": [
+        {
+          "epoch": 1,
+          "global_step": 432,
+          "training_loss": -26.682828903198242,
+          "validation_loss": -24.99172766246493,
+          "psnr": 24.993176150837133,
+          "ssim": 0.7628916326180968,
+          "images": 378,
+          "learning_rate": 0.000993844785880539,
+          "epoch_duration_seconds": 467.03788649998023,
+          "peak_allocated_gpu_bytes": 4075415552,
+          "peak_reserved_gpu_bytes": 5807013888
+        },
+        {
+          "epoch": 2,
+          "global_step": 864,
+          "training_loss": -27.141510009765625,
+          "validation_loss": -25.173538959846294,
+          "psnr": 25.176879205367825,
+          "ssim": 0.7675625388584439,
+          "images": 378,
+          "learning_rate": 0.000975530705321762,
+          "epoch_duration_seconds": 443.00267039999017,
+          "peak_allocated_gpu_bytes": 4075415552,
+          "peak_reserved_gpu_bytes": 5807013888
+        }
+      ]
+    }
+  },
+  "errors": [
+    {
+      "model": "NAFNet",
+      "type": "TypeError",
+      "message": "TypeError('RNG state must be a torch.ByteTensor')",
+      "traceback": "Traceback (most recent call last):\n  File \"C:\\Users\\Lenovo\\Desktop\\Image project\\scripts\\train_stage7c.py\", line 194, in main\n    train_configured_model(runtime_cfg,train_loader,val_loader,\n    ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n        resume_from=latest if completed else None,extend_schedule=False,device=device)\n        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Lenovo\\Desktop\\Image project\\src\\training\\engine.py\", line 50, in train_configured_model\n    state=load_checkpoint(resume_from,model,optimizer,scheduler,device=device,\n        loader_generator=getattr(train_loader,\"generator\",None),expected_total_steps=config.total_steps,\n        allow_schedule_extension=extend_schedule)\n  File \"C:\\Users\\Lenovo\\Desktop\\Image project\\src\\training\\checkpoint.py\", line 49, in load_checkpoint\n    restore_rng_state(payload[\"rng_state\"],loader_generator)\n    ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Lenovo\\Desktop\\Image project\\src\\training\\checkpoint.py\", line 20, in restore_rng_state\n    random.setstate(state[\"python\"]); np.random.set_state(state[\"numpy\"]); torch.set_rng_state(state[\"torch_cpu\"])\n                                                                           ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^\n  File \"C:\\Users\\Lenovo\\Desktop\\Image project\\.venv\\Lib\\site-packages\\torch\\random.py\", line 36, in set_rng_state\n    default_generator.set_state(new_state)\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^\nTypeError: RNG state must be a torch.ByteTensor\n",
+      "resume_checkpoint": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\nafnet\\latest.pt"
+    }
+  ],
+  "environment": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "pytorch": "2.14.1+cu126",
+    "cuda_runtime": "12.6",
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_vram_bytes": 6438780928,
+    "cpu_ram_start": {
+      "total_bytes": 16873545728,
+      "available_bytes": 3070124032,
+      "load_percent": 81
+    },
+    "initial_gpu_state": {
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "memory_total_mib": 6141.0,
+      "memory_used_mib": 5639.0,
+      "utilization_percent": 95.0,
+      "temperature_c": 61.0,
+      "power_w": 39.68
+    }
+  },
+  "official_test_used": false,
+  "training_updates_are_real": true,
+  "finished_utc": "2026-11-19T19:30:17.689148+00:00",
+  "total_duration_seconds": 4.677815099974396,
+  "cpu_ram_end": {
+    "total_bytes": 16873545728,
+    "available_bytes": 2560036864,
+    "load_percent": 84
+  },
+  "gpu_monitoring": {
+    "sample_count": 1,
+    "summary": {
+      "utilization_percent": {
+        "min": 95.0,
+        "max": 95.0,
+        "mean": 95.0
+      },
+      "memory_used_mib": {
+        "min": 5639.0,
+        "max": 5639.0,
+        "mean": 5639.0
+      },
+      "temperature_c": {
+        "min": 61.0,
+        "max": 61.0,
+        "mean": 61.0
+      },
+      "power_w": {
+        "min": 39.68,
+        "max": 39.68,
+        "mean": 39.68
+      }
+    },
+    "samples": [
+      {
+        "timestamp_utc": "2026-11-19T19:30:13.061827+00:00",
+        "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5639.0,
+        "utilization_percent": 95.0,
+        "temperature_c": 61.0,
+        "power_w": 39.68
+      }
+    ]
+  },
+  "final_gpu_state": {
+    "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "memory_total_mib": 6141.0,
+    "memory_used_mib": 5642.0,
+    "utilization_percent": 100.0,
+    "temperature_c": 62.0,
+    "power_w": 24.83
+  },
+  "quality_review": "Incomplete four-model results; compare only after all initial runs complete.",
+  "extension_recommendation": "No extension recommendation until all four initial runs finish and validation curves are reviewed."
+}

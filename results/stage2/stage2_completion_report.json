@@ -1,0 +1,226 @@
+{
+  "created_utc": "2026-11-19T17:49:05.835691+00:00",
+  "dataset_root": "C:\\Users\\Lenovo\\Desktop\\Image project\\GOPRO_Large",
+  "checks": [
+    {
+      "name": "Deterministic 80:20 sequence split",
+      "passed": true,
+      "details": "seed=42; 18 train and 4 validation sequences"
+    },
+    {
+      "name": "No sequence leakage",
+      "passed": true,
+      "details": "train, validation, and official test sequence sets are disjoint"
+    },
+    {
+      "name": "Official test preserved",
+      "passed": true,
+      "details": "all 11 official test sequences are retained"
+    },
+    {
+      "name": "PyTorch Dataset loads",
+      "passed": true,
+      "details": "train=1725, validation=378, test=1111 pairs"
+    },
+    {
+      "name": "Filename pair correspondence",
+      "passed": true,
+      "details": "every indexed blur/target pair matches by stem within its sequence"
+    },
+    {
+      "name": "Counts match Stage 1",
+      "passed": true,
+      "details": "train=1725, validation=378, test=1111; original train+val=2103, test=1111"
+    },
+    {
+      "name": "Training patch and paired tensor shapes",
+      "passed": true,
+      "details": "input=(4, 3, 256, 256), target=(4, 3, 256, 256)"
+    },
+    {
+      "name": "Tensor values are finite in [0,1]",
+      "passed": true,
+      "details": "input range=[0.0000,0.9765], target range=[0.0000,1.0000]"
+    },
+    {
+      "name": "Tensor dtype is float32",
+      "passed": true,
+      "details": "input=torch.float32, target=torch.float32"
+    },
+    {
+      "name": "Paired crop and augmentation correspondence",
+      "passed": true,
+      "details": "identical probe images remain identical after shared crop, flips, and 90-degree rotation"
+    },
+    {
+      "name": "Validation full-resolution loading",
+      "passed": true,
+      "details": "batch tensor shape=(4, 3, 720, 1280)"
+    },
+    {
+      "name": "Test full-resolution loading",
+      "passed": true,
+      "details": "batch tensor shape=(4, 3, 720, 1280)"
+    },
+    {
+      "name": "Validation/test transforms deterministic",
+      "passed": true,
+      "details": "repeated reads return identical full-resolution tensors"
+    },
+    {
+      "name": "DataLoader policies",
+      "passed": true,
+      "details": "train shuffled only; validation/test sequential; pin_memory follows CUDA; workers=0; persistent_workers=False"
+    },
+    {
+      "name": "PyTorch CUDA available",
+      "passed": true,
+      "details": "PyTorch CUDA runtime=12.6"
+    },
+    {
+      "name": "GPU batch transfer",
+      "passed": true,
+      "details": "NVIDIA GeForce RTX 4050 Laptop GPU; input and target transferred with shape (4, 3, 256, 256)"
+    },
+    {
+      "name": "Sample visualizations saved",
+      "passed": true,
+      "details": "5 plots in C:\\Users\\Lenovo\\Desktop\\Image project\\results\\stage2\\visualizations"
+    },
+    {
+      "name": "Split manifests saved",
+      "passed": true,
+      "details": "C:\\Users\\Lenovo\\Desktop\\Image project\\data\\splits\\sequence_splits.json and C:\\Users\\Lenovo\\Desktop\\Image project\\data\\splits\\sequence_splits.csv"
+    }
+  ],
+  "overall_pass": true,
+  "split_info": {
+    "dataset_root": "C:\\Users\\Lenovo\\Desktop\\Image project\\GOPRO_Large",
+    "seed": 42,
+    "validation_fraction_requested": 0.2,
+    "training_sequences": [
+      "GOPR0372_07_00",
+      "GOPR0372_07_01",
+      "GOPR0374_11_01",
+      "GOPR0374_11_02",
+      "GOPR0378_13_00",
+      "GOPR0379_11_00",
+      "GOPR0380_11_00",
+      "GOPR0384_11_01",
+      "GOPR0384_11_02",
+      "GOPR0384_11_03",
+      "GOPR0384_11_04",
+      "GOPR0385_11_00",
+      "GOPR0386_11_00",
+      "GOPR0857_11_00",
+      "GOPR0868_11_01",
+      "GOPR0868_11_02",
+      "GOPR0871_11_01",
+      "GOPR0881_11_00"
+    ],
+    "validation_sequences": [
+      "GOPR0374_11_00",
+      "GOPR0374_11_03",
+      "GOPR0477_11_00",
+      "GOPR0884_11_00"
+    ],
+    "official_test_sequences": [
+      "GOPR0384_11_00",
+      "GOPR0384_11_05",
+      "GOPR0385_11_01",
+      "GOPR0396_11_00",
+      "GOPR0410_11_00",
+      "GOPR0854_11_00",
+      "GOPR0862_11_00",
+      "GOPR0868_11_00",
+      "GOPR0869_11_00",
+      "GOPR0871_11_00",
+      "GOPR0881_11_01"
+    ],
+    "pair_counts": {
+      "train": {
+        "GOPR0372_07_00": 100,
+        "GOPR0372_07_01": 75,
+        "GOPR0374_11_01": 80,
+        "GOPR0374_11_02": 100,
+        "GOPR0378_13_00": 110,
+        "GOPR0379_11_00": 100,
+        "GOPR0380_11_00": 60,
+        "GOPR0384_11_01": 100,
+        "GOPR0384_11_02": 100,
+        "GOPR0384_11_03": 100,
+        "GOPR0384_11_04": 100,
+        "GOPR0385_11_00": 100,
+        "GOPR0386_11_00": 100,
+        "GOPR0857_11_00": 100,
+        "GOPR0868_11_01": 100,
+        "GOPR0868_11_02": 100,
+        "GOPR0871_11_01": 100,
+        "GOPR0881_11_00": 100
+      },
+      "validation": {
+        "GOPR0374_11_00": 150,
+        "GOPR0374_11_03": 48,
+        "GOPR0477_11_00": 80,
+        "GOPR0884_11_00": 100
+      },
+      "test": {
+        "GOPR0384_11_00": 100,
+        "GOPR0384_11_05": 100,
+        "GOPR0385_11_01": 100,
+        "GOPR0396_11_00": 100,
+        "GOPR0410_11_00": 134,
+        "GOPR0854_11_00": 100,
+        "GOPR0862_11_00": 77,
+        "GOPR0868_11_00": 100,
+        "GOPR0869_11_00": 100,
+        "GOPR0871_11_00": 100,
+        "GOPR0881_11_01": 100
+      }
+    },
+    "sequence_counts": {
+      "train": 18,
+      "validation": 4,
+      "test": 11
+    },
+    "pair_totals": {
+      "train": 1725,
+      "validation": 378,
+      "test": 1111
+    }
+  },
+  "details": {
+    "train_input_shape": [
+      4,
+      3,
+      256,
+      256
+    ],
+    "train_target_shape": [
+      4,
+      3,
+      256,
+      256
+    ],
+    "validation_shape": [
+      4,
+      3,
+      720,
+      1280
+    ],
+    "test_shape": [
+      4,
+      3,
+      720,
+      1280
+    ],
+    "cuda": true,
+    "cuda_runtime": "12.6",
+    "cudnn_version": 91002,
+    "pytorch_version": "2.14.1+cu126",
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "device_vram_bytes": 6438780928,
+    "patch_size": 256,
+    "batch_size": 4
+  }
+}

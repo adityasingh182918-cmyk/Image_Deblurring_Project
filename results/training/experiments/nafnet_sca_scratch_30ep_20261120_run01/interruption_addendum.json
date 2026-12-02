@@ -1,0 +1,12 @@
+{
+  "experiment_id": "nafnet_sca_scratch_30ep_20261120_run01",
+  "status": "STOPPED_BY_USER",
+  "completed_epochs": 0,
+  "last_training_activity": "epoch 1 training batches finished; validation was interrupted before completion",
+  "latest_checkpoint": null,
+  "best_checkpoint": null,
+  "completed_epoch_metrics": 0,
+  "official_test_used": false,
+  "timestamp_utc": "2026-11-19T21:25:07.055596+00:00",
+  "note": "This addendum corrects the stale RUNNING status in the preserved preparation report without overwriting prior experiment/config/report files."
+}

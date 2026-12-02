@@ -1,0 +1,112 @@
+{
+  "created_utc": "2026-11-19T18:07:49.192751+00:00",
+  "overall_pass": true,
+  "cases": [
+    [
+      1,
+      1,
+      8,
+      8
+    ],
+    [
+      4,
+      8,
+      31,
+      19
+    ],
+    [
+      1,
+      32,
+      64,
+      40
+    ],
+    [
+      4,
+      3,
+      1,
+      5
+    ]
+  ],
+  "checks": [
+    {
+      "name": "Case 1: shape preservation",
+      "passed": true,
+      "details": "input=(1, 1, 8, 8), output=(1, 1, 8, 8), map=(1, 1, 8, 8)"
+    },
+    {
+      "name": "Case 1: finite outputs",
+      "passed": true,
+      "details": "features and map are finite"
+    },
+    {
+      "name": "Case 1: sigmoid map bounds",
+      "passed": true,
+      "details": "range=[0.143040,0.908386]"
+    },
+    {
+      "name": "Case 1: backward gradients",
+      "passed": true,
+      "details": "input and spatial convolution gradients are finite"
+    },
+    {
+      "name": "Case 2: shape preservation",
+      "passed": true,
+      "details": "input=(4, 8, 31, 19), output=(4, 8, 31, 19), map=(4, 1, 31, 19)"
+    },
+    {
+      "name": "Case 2: finite outputs",
+      "passed": true,
+      "details": "features and map are finite"
+    },
+    {
+      "name": "Case 2: sigmoid map bounds",
+      "passed": true,
+      "details": "range=[0.115113,0.899987]"
+    },
+    {
+      "name": "Case 2: backward gradients",
+      "passed": true,
+      "details": "input and spatial convolution gradients are finite"
+    },
+    {
+      "name": "Case 3: shape preservation",
+      "passed": true,
+      "details": "input=(1, 32, 64, 40), output=(1, 32, 64, 40), map=(1, 1, 64, 40)"
+    },
+    {
+      "name": "Case 3: finite outputs",
+      "passed": true,
+      "details": "features and map are finite"
+    },
+    {
+      "name": "Case 3: sigmoid map bounds",
+      "passed": true,
+      "details": "range=[0.048216,0.828017]"
+    },
+    {
+      "name": "Case 3: backward gradients",
+      "passed": true,
+      "details": "input and spatial convolution gradients are finite"
+    },
+    {
+      "name": "Case 4: shape preservation",
+      "passed": true,
+      "details": "input=(4, 3, 1, 5), output=(4, 3, 1, 5), map=(4, 1, 1, 5)"
+    },
+    {
+      "name": "Case 4: finite outputs",
+      "passed": true,
+      "details": "features and map are finite"
+    },
+    {
+      "name": "Case 4: sigmoid map bounds",
+      "passed": true,
+      "details": "range=[0.372420,0.638005]"
+    },
+    {
+      "name": "Case 4: backward gradients",
+      "passed": true,
+      "details": "input and spatial convolution gradients are finite"
+    }
+  ]
+}

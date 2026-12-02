@@ -1,0 +1,126 @@
+{
+  "status": "PASS",
+  "created_utc": "2026-11-19T19:53:51.465653+00:00",
+  "checks_passed": 13,
+  "checks_total": 13,
+  "checks": [
+    {
+      "name": "Saved sequence-level split and expected pair totals",
+      "passed": true,
+      "details": "{'train_sequences': 18, 'validation_sequences': 4, 'test_sequences': 11, 'pair_totals': {'train': 1725, 'validation': 378, 'test': 1111}, 'intersections': 0}"
+    },
+    {
+      "name": "NAFNet-SCA architecture and attention integration",
+      "passed": true,
+      "details": "{'width': 32, 'encoder': (1, 1, 1, 28), 'middle': 1, 'decoder': (1, 1, 1, 1), 'nafblocks': 36, 'combined_gates': 36, 'spatial_gates': 36, 'channel_gates': 36, 'order': 'SpatialAttention then ChannelAttention'}"
+    },
+    {
+      "name": "No incompatible checkpoint will be used; scratch initialization selected",
+      "passed": true,
+      "details": "{'compatible_full_sca_checkpoints': [], 'all_weight_files': [{'path': 'results\\\\training\\\\nafnet\\\\best_psnr.pt', 'model_name': 'NAFNet'}, {'path': 'results\\\\training\\\\nafnet\\\\latest.pt', 'model_name': 'NAFNet'}], 'initialization': 'scratch'}"
+    },
+    {
+      "name": "Independent fresh 30-epoch configuration",
+      "passed": true,
+      "details": "{'experiment_root': 'C:\\\\Users\\\\Lenovo\\\\Desktop\\\\Image project\\\\results\\\\training\\\\experiments\\\\nafnet_sca_scratch_30ep_20261120_run01', 'epochs': 30, 'counter_start': 1, 'steps_per_epoch': 432, 'total_steps': 12960, 'resume': {'enabled': False, 'source_checkpoint': None, 'optimizer_state': 'fresh', 'scheduler_state': 'fresh'}, 'initialization': {'mode': 'scratch', 'pretrained_checkpoint': None, 'reason': 'No full NAFNet-SCA checkpoint exists. Available .pt files are NAFNet baseline checkpoints only; they are not loaded.'}}"
+    },
+    {
+      "name": "New experiment output isolation",
+      "passed": true,
+      "details": "{'root': 'C:\\\\Users\\\\Lenovo\\\\Desktop\\\\Image project\\\\results\\\\training\\\\experiments\\\\nafnet_sca_scratch_30ep_20261120_run01', 'checkpoint_files': 0, 'prior_stage7c_directories_preserved': True}"
+    },
+    {
+      "name": "Disk capacity",
+      "passed": true,
+      "details": "27.06 GiB free; 3 GiB reserve"
+    },
+    {
+      "name": "CUDA idle and RTX 4050 available",
+      "passed": true,
+      "details": "{'name': 'NVIDIA GeForce RTX 4050 Laptop GPU', 'utilization_percent': 0, 'memory_total_mib': 6141.0, 'memory_used_mib': 0.0, 'temperature_c': 36}"
+    },
+    {
+      "name": "Train/validation file pair inventory",
+      "passed": true,
+      "details": "{'training_pairs': 1725, 'validation_pairs': 378, 'official_test_dataset_constructed': False}"
+    },
+    {
+      "name": "Decode and transform every training/validation pair",
+      "passed": true,
+      "details": "{'training_checked': 1725, 'validation_checked': 378, 'failures': []}"
+    },
+    {
+      "name": "DataLoader completeness and batch count",
+      "passed": true,
+      "details": "{'train_batches': 432, 'train_pairs': 1725, 'expected_final_batch_size': 1, 'drop_last': False, 'validation_batches': 378, 'validation_pairs': 378}"
+    },
+    {
+      "name": "Configured AdamW and scheduler factory",
+      "passed": true,
+      "details": "{'lr': 0.001, 'weight_decay': 0.001, 'betas': (0.9, 0.9), 'fresh_prepared_scheduler_steps': 12960}"
+    },
+    {
+      "name": "Real GoPro SCA forward/backward smoke test",
+      "passed": true,
+      "details": "{'shape': [4, 3, 256, 256], 'loss': -24.520008087158203, 'peak_allocated_bytes': 4407775232, 'peak_reserved_bytes': 4699717632, 'optimizer_step': False}"
+    },
+    {
+      "name": "CUDA checkpoint resume/RNG restoration",
+      "passed": true,
+      "details": "CUDA-mapped checkpoint restored CPU/CUDA/DataLoader RNG, model, optimizer and scheduler; temp checkpoint removed"
+    }
+  ],
+  "details": {
+    "created_utc": "2026-11-19T19:53:51.465653+00:00",
+    "gpu_before": {
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "utilization_percent": 0,
+      "memory_total_mib": 6141.0,
+      "memory_used_mib": 0.0,
+      "temperature_c": 36
+    },
+    "ram_before": {
+      "total_bytes": 16873545728,
+      "available_bytes": 4073943040,
+      "load_percent": 75
+    },
+    "disk": {
+      "free_bytes": 29057818624,
+      "free_gib": 27.06220245361328
+    },
+    "gpu_after": {
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "utilization_percent": 0,
+      "memory_total_mib": 6141.0,
+      "memory_used_mib": 0.0,
+      "temperature_c": 36
+    },
+    "pair_decode_failures": [],
+    "real_batch_smoke": {
+      "shape": [
+        4,
+        3,
+        256,
+        256
+      ],
+      "loss": -24.520008087158203,
+      "peak_allocated_bytes": 4407775232,
+      "peak_reserved_bytes": 4699717632,
+      "optimizer_step": false
+    },
+    "ram_after": {
+      "total_bytes": 16873545728,
+      "available_bytes": 3147718656,
+      "load_percent": 81
+    },
+    "gpu_after_smoke": {
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "utilization_percent": 64,
+      "memory_total_mib": 6141.0,
+      "memory_used_mib": 169.0,
+      "temperature_c": 52
+    }
+  },
+  "training_started": false,
+  "official_test_used": false
+}

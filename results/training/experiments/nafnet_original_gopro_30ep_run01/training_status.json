@@ -1,0 +1,10 @@
+{
+  "experiment_id": "nafnet_original_gopro_30ep_run01",
+  "model": "NAFNet",
+  "status": "COMPLETED",
+  "last_completed_epoch": 30,
+  "global_step": 12960,
+  "updated_utc": "2026-11-26T20:53:53.315710+00:00",
+  "official_test_used": false,
+  "errors": []
+}

@@ -1,0 +1,51 @@
+{
+  "pairs_per_setting": 96,
+  "results": [
+    {
+      "workers": 0,
+      "pin_memory": true,
+      "pairs": 96,
+      "batches": 24,
+      "seconds": 4.913629099988611,
+      "pairs_per_second": 19.537494191456677,
+      "batch_milliseconds": 204.7345458328588
+    },
+    {
+      "workers": 0,
+      "pin_memory": false,
+      "pairs": 96,
+      "batches": 24,
+      "seconds": 4.948613899992779,
+      "pairs_per_second": 19.39937160992497,
+      "batch_milliseconds": 206.19224583303244
+    },
+    {
+      "workers": 1,
+      "pin_memory": true,
+      "pairs": 96,
+      "batches": 24,
+      "seconds": 8.086222699988866,
+      "pairs_per_second": 11.872045027912993,
+      "batch_milliseconds": 336.92594583286944
+    },
+    {
+      "workers": 2,
+      "pin_memory": true,
+      "pairs": 96,
+      "batches": 24,
+      "seconds": 8.08050069998717,
+      "pairs_per_second": 11.880451913103904,
+      "batch_milliseconds": 336.68752916613204
+    },
+    {
+      "workers": 4,
+      "pin_memory": true,
+      "pairs": 96,
+      "batches": 24,
+      "seconds": 11.875074199982919,
+      "pairs_per_second": 8.084160013091799,
+      "batch_milliseconds": 494.7947583326216
+    }
+  ],
+  "scope": "CPU/data-loader only; no model training or official test"
+}

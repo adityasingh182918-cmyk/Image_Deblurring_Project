@@ -1,0 +1,54 @@
+{
+  "snapshot_local": "2026-11-20 06:25 Asia/Calcutta",
+  "training": {
+    "status": "COMPLETED",
+    "model": "NAFNet-SCA",
+    "epochs_target": 30,
+    "epochs_completed": 30,
+    "global_step": 12960,
+    "training_pairs_per_epoch": 1725,
+    "batches_per_epoch": 432,
+    "latest_checkpoint_epoch": 30,
+    "best_checkpoint_epoch": 30,
+    "best_full_validation_psnr_db": 26.2288749129684,
+    "best_full_validation_ssim": 0.789816367563116,
+    "best_full_validation_loss": -26.2257353969352,
+    "official_test_used_during_training": false,
+    "summed_epoch_duration_seconds": 11025.6,
+    "resumed_process_runtime_seconds": 8992.81007529999
+  },
+  "official_test_evaluation": {
+    "status": "COMPLETED",
+    "pairs": 1111,
+    "checkpoint_epoch": 30,
+    "psnr_db": 26.88841894271672,
+    "ssim": 0.8228408241196863,
+    "loss": -26.881155918784017,
+    "mean_inference_seconds_per_image": 0.3538959690370556,
+    "lpips": "NOT_RUN: pretrained AlexNet/VGG weights are not cached locally"
+  },
+  "application": {
+    "server": "RUNNING",
+    "url": "http://127.0.0.1:8017",
+    "api_validation_image_test": "PASS",
+    "gpu_inference": "PASS",
+    "png_output_and_dimensions": "PASS",
+    "visible_browser_acceptance": "NOT_TESTED: computer-use initialization failed"
+  },
+  "hardware": {
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "peak_allocated_vram_gib": 4.25,
+    "peak_reserved_vram_gib": 5.90,
+    "peak_device_memory_mib": 5908,
+    "peak_temperature_c": 69,
+    "mean_gpu_utilization_percent": 69.4584,
+    "mean_available_ram_gib": 4.507,
+    "min_available_ram_gib": 0.0145
+  },
+  "reports": {
+    "training": "results/stage7/final_nafnet_sca_training_report.md",
+    "validation": "results/stage7/final_nafnet_sca_validation_report.md",
+    "test_evaluation": "results/final_evaluation/nafnet_sca_official_test.json",
+    "application": "results/application/application_verification_report.md"
+  }
+}

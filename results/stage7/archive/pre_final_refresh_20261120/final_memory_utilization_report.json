@@ -1,0 +1,8 @@
+{
+  "samples": 954,
+  "available_min_gib": 0.014476776123046875,
+  "available_mean_gib": 3.4341081943152085,
+  "vram_mean_mib": 5811.251572327044,
+  "vram_peak_mib": 5908.0,
+  "raw_samples": "results\\training\\experiments\\nafnet_sca_final_20261120_run02\\logs\\resource_monitor.jsonl"
+}

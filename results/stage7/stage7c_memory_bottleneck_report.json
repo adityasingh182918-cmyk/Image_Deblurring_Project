@@ -1,0 +1,91 @@
+{
+  "snapshot_local": "2026-11-20 03:11 Asia/Calcutta",
+  "training_behavior_changed": false,
+  "primary_bottleneck": "Two concurrent NAFNet-SCA training processes exhausted physical RAM and induced Windows paging.",
+  "windows_memory": {
+    "physical_ram_mib": 16092,
+    "free_physical_ram_mib_at_0305": 68,
+    "free_pagefile_mib_at_0305": 21168,
+    "pages_per_second_samples": [1649, 2063, 15109, 1332, 561],
+    "disk_active_percent_samples": [2.1, 11.9, 18.1, 3.8, 1.9],
+    "cpu_percent_samples": [52.2, 31.0, 38.8, 29.5, 24.2]
+  },
+  "gpu": {
+    "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "utilization_percent_range": [33, 100],
+    "memory_used_mib_observed": 5908,
+    "memory_total_mib": 6141,
+    "temperature_c_range": [54, 59],
+    "thermal_throttling_indicated": false
+  },
+  "processes": [
+    {
+      "pid": 19932,
+      "command": "scripts/train_nafnet_sca_exp30.py",
+      "purpose": "obsolete scratch NAFNet-SCA run",
+      "working_set_mib": 3372,
+      "private_commit_mib": 9366,
+      "completed_epochs": 2,
+      "checkpoint_epoch": 2,
+      "training_behavior_changed": false
+    },
+    {
+      "pid": 15708,
+      "command": "scripts/train_final_sca.py --optimized-metrics --workers 0 --stop-after-epoch 1",
+      "purpose": "warm-start final SCA run",
+      "working_set_mib": 3142,
+      "private_commit_mib": 8120,
+      "epoch": 1,
+      "batch": 70,
+      "batches_per_epoch": 432,
+      "completed_epoch_checkpoint": false,
+      "training_behavior_changed": false
+    }
+  ],
+  "dataloader": {
+    "workers": 0,
+    "pin_memory": true,
+    "persistent_workers": false,
+    "drop_last": false,
+    "decoded_image_cache": false,
+    "pair_coverage": 1725,
+    "batch_size": 4,
+    "patch_size": 256,
+    "benchmark_pairs": 96,
+    "worker_results_seconds": {
+      "0_pinned": 4.91,
+      "0_unpinned": 4.95,
+      "1_pinned": 8.09,
+      "2_pinned": 8.08,
+      "4_pinned": 11.88
+    }
+  },
+  "smallest_safe_fix": "Stop only the obsolete scratch run after its next latest checkpoint and epoch metrics are saved; then leave the warm-start run as the sole trainer. Preserve all training hyperparameters.",
+  "fix_applied": false,
+  "official_test_used": false,
+  "earlier_scratch_status_correction": {
+    "old_claim": "0/30 epochs, stopped",
+    "corrected_status_at_snapshot": "Two complete epochs, epoch 3 process still active",
+    "epoch_2_training_loss": -27.2580318451,
+    "epoch_2_validation_loss": -25.3211244048,
+    "epoch_2_psnr_db": 25.3213409590,
+    "epoch_2_ssim": 0.7720191022,
+    "latest_checkpoint_path": "results/training/experiments/nafnet_sca_scratch_30ep_20261120_run01/checkpoints/latest.pth",
+    "best_checkpoint_path": "results/training/experiments/nafnet_sca_scratch_30ep_20261120_run01/checkpoints/best_psnr.pth"
+  },
+  "follow_up": {
+    "old_scratch_process": "exited after complete epoch 3 checkpoint boundary; no process was terminated by this follow-up",
+    "old_scratch_epochs_completed": 3,
+    "old_scratch_latest_checkpoint": "results/training/experiments/nafnet_sca_scratch_30ep_20261120_run01/checkpoints/latest.pth",
+    "old_scratch_latest_checkpoint_bytes": 209975343,
+    "old_scratch_best_checkpoint": "results/training/experiments/nafnet_sca_scratch_30ep_20261120_run01/checkpoints/best_psnr.pth",
+    "epoch3_validation_psnr_db": 25.411103717895095,
+    "epoch3_validation_ssim": 0.7730492644366764,
+    "warm_start_process": "still active; unchanged config",
+    "warm_start_terminal_batch_observation": "advanced from batch 70 to 90; rolling seconds per batch improved from about 11.1 to 9.5 in this short observation",
+    "throughput_observation_is_guaranteed": false,
+    "training_configuration_changed": false,
+    "duplicate_training_launched": false,
+    "official_test_used": false
+  }
+}

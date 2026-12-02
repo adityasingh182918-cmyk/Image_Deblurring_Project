@@ -1,0 +1,211 @@
+{
+  "created_utc": "2026-11-19T18:08:01.029331+00:00",
+  "overall_pass": true,
+  "checks": [
+    {
+      "name": "Separate NAFNet-SA configuration",
+      "passed": true,
+      "details": "NAFNetSAConfig(backbone=NAFNetConfig(input_channels=3, output_channels=3, width=32, encoder_blocks=(1, 1, 1, 28), middle_blocks=1, decoder_blocks=(1, 1, 1, 1), dw_expand=2, ffn_expand=2, dropout_rate=0.0), spatial_attention_enabled=True, spatial_attention_kernel=7, attention_placement='after_each_nafblock')"
+    },
+    {
+      "name": "Original baseline initializes on CPU",
+      "passed": true,
+      "details": "17,111,907 total; 17,111,907 trainable"
+    },
+    {
+      "name": "NAFNet-SA initializes on CPU",
+      "passed": true,
+      "details": "17,115,471 total; 17,115,471 trainable"
+    },
+    {
+      "name": "Parameter counts and one spatial gate per NAFBlock",
+      "passed": true,
+      "details": "baseline=17,111,907; NAFNet-SA=17,115,471; additional=3,564; gates=36"
+    },
+    {
+      "name": "Baseline state-dictionary compatibility",
+      "passed": true,
+      "details": "all matching NAFNet backbone tensors loaded; new spatial gates retained their initialization"
+    },
+    {
+      "name": "CPU forward and RGB shape",
+      "passed": true,
+      "details": "input=(1, 3, 256, 256), output=(1, 3, 256, 256)"
+    },
+    {
+      "name": "Odd-size padding and output restoration",
+      "passed": true,
+      "details": "input=(1, 3, 255, 257), output=(1, 3, 255, 257), pad factor=16"
+    },
+    {
+      "name": "Standalone Spatial Attention unit suite",
+      "passed": true,
+      "details": "16/16 unit checks passed"
+    },
+    {
+      "name": "Spatial module: Case 1: shape preservation",
+      "passed": true,
+      "details": "input=(1, 1, 8, 8), output=(1, 1, 8, 8), map=(1, 1, 8, 8)"
+    },
+    {
+      "name": "Spatial module: Case 1: finite outputs",
+      "passed": true,
+      "details": "features and map are finite"
+    },
+    {
+      "name": "Spatial module: Case 1: sigmoid map bounds",
+      "passed": true,
+      "details": "range=[0.143040,0.908386]"
+    },
+    {
+      "name": "Spatial module: Case 1: backward gradients",
+      "passed": true,
+      "details": "input and spatial convolution gradients are finite"
+    },
+    {
+      "name": "Spatial module: Case 2: shape preservation",
+      "passed": true,
+      "details": "input=(4, 8, 31, 19), output=(4, 8, 31, 19), map=(4, 1, 31, 19)"
+    },
+    {
+      "name": "Spatial module: Case 2: finite outputs",
+      "passed": true,
+      "details": "features and map are finite"
+    },
+    {
+      "name": "Spatial module: Case 2: sigmoid map bounds",
+      "passed": true,
+      "details": "range=[0.115113,0.899987]"
+    },
+    {
+      "name": "Spatial module: Case 2: backward gradients",
+      "passed": true,
+      "details": "input and spatial convolution gradients are finite"
+    },
+    {
+      "name": "Spatial module: Case 3: shape preservation",
+      "passed": true,
+      "details": "input=(1, 32, 64, 40), output=(1, 32, 64, 40), map=(1, 1, 64, 40)"
+    },
+    {
+      "name": "Spatial module: Case 3: finite outputs",
+      "passed": true,
+      "details": "features and map are finite"
+    },
+    {
+      "name": "Spatial module: Case 3: sigmoid map bounds",
+      "passed": true,
+      "details": "range=[0.048216,0.828017]"
+    },
+    {
+      "name": "Spatial module: Case 3: backward gradients",
+      "passed": true,
+      "details": "input and spatial convolution gradients are finite"
+    },
+    {
+      "name": "Spatial module: Case 4: shape preservation",
+      "passed": true,
+      "details": "input=(4, 3, 1, 5), output=(4, 3, 1, 5), map=(4, 1, 1, 5)"
+    },
+    {
+      "name": "Spatial module: Case 4: finite outputs",
+      "passed": true,
+      "details": "features and map are finite"
+    },
+    {
+      "name": "Spatial module: Case 4: sigmoid map bounds",
+      "passed": true,
+      "details": "range=[0.372420,0.638005]"
+    },
+    {
+      "name": "Spatial module: Case 4: backward gradients",
+      "passed": true,
+      "details": "input and spatial convolution gradients are finite"
+    },
+    {
+      "name": "Baseline initializes on CUDA",
+      "passed": true,
+      "details": "NVIDIA GeForce RTX 4050 Laptop GPU"
+    },
+    {
+      "name": "Baseline CUDA comparison forward",
+      "passed": true,
+      "details": "shape=(1, 3, 256, 256), 25.42 ms avg"
+    },
+    {
+      "name": "NAFNet-SA initializes on CUDA",
+      "passed": true,
+      "details": "NVIDIA GeForce RTX 4050 Laptop GPU; batch=1; patch=256x256"
+    },
+    {
+      "name": "NAFNet-SA CUDA forward",
+      "passed": true,
+      "details": "shape=(1, 3, 256, 256), 32.76 ms avg"
+    },
+    {
+      "name": "NAFNet-SA CUDA backward and finite gradients",
+      "passed": true,
+      "details": "synthetic L1=1.151552; finite gradient tensors=736"
+    },
+    {
+      "name": "Internal attention visualization",
+      "passed": true,
+      "details": "synthetic feature maps saved to C:\\Users\\Lenovo\\Desktop\\Image project\\results\\stage4\\visualizations\\spatial_attention_internal_features.png; not a restored image or quality result"
+    }
+  ],
+  "configuration": {
+    "input_channels": 3,
+    "output_channels": 3,
+    "width": 32,
+    "encoder_blocks": [
+      1,
+      1,
+      1,
+      28
+    ],
+    "middle_blocks": 1,
+    "decoder_blocks": [
+      1,
+      1,
+      1,
+      1
+    ],
+    "spatial_attention_enabled": true,
+    "spatial_attention_kernel": 7,
+    "attention_placement": "after_each_nafblock"
+  },
+  "details": {
+    "baseline_parameters": 17111907,
+    "baseline_trainable_parameters": 17111907,
+    "nafnet_sa_parameters": 17115471,
+    "nafnet_sa_trainable_parameters": 17115471,
+    "additional_parameters": 3564,
+    "spatial_attention_modules": 36,
+    "baseline_cuda_forward_ms": 25.422099997134257,
+    "baseline_cuda_peak_allocated_bytes": 137406464,
+    "baseline_cuda_peak_reserved_bytes": 188743680,
+    "nafnet_sa_cuda_forward_ms": 32.75603333410496,
+    "nafnet_sa_cuda_peak_allocated_bytes": 205905920,
+    "nafnet_sa_cuda_peak_reserved_bytes": 245366784,
+    "nafnet_sa_cuda_forward_backward_peak_allocated_bytes": 1162393088,
+    "nafnet_sa_cuda_forward_backward_peak_reserved_bytes": 1235222528,
+    "cuda_available": true,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_vram_bytes": 6438780928,
+    "torch_cuda_runtime": "12.6",
+    "comparison_input_shape": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "comparison_repeats": 3
+  },
+  "limitations": [
+    "All architecture and attention tests use synthetic tensors; no GoPro test images were used.",
+    "No training, optimizer, image-quality evaluation, or pretrained weight download was performed.",
+    "CUDA comparison is batch 1 at 256x256; no full-resolution GPU forward was run.",
+    "The spatial maps are internal feature visualizations, not restored images or evidence of quality improvement.",
+    "NAFNet-SA state dict stores the original backbone under the `backbone.` prefix; use load_backbone_state_dict for original NAFNet checkpoints."
+  ]
+}

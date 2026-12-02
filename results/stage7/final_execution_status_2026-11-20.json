@@ -1,0 +1,86 @@
+{
+  "snapshot_local": "2026-11-20 03:23 Asia/Calcutta",
+  "warm_start": {
+    "pid": 15708,
+    "command": "python -u scripts/train_final_sca.py --optimized-metrics --workers 0 --stop-after-epoch 1",
+    "experiment_directory": "results/training/experiments/nafnet_sca_final_20261120_run02",
+    "observed_epoch": 1,
+    "observed_batch": 144,
+    "batches_per_epoch": 432,
+    "completed_epochs": 0,
+    "checkpoint_at_snapshot": false,
+    "must_not_terminate": true,
+    "explicit_pause_after_epoch": 1
+  },
+  "scratch_run": {
+    "pid": 19932,
+    "command": "python scripts/train_nafnet_sca_exp30.py",
+    "completed_epochs_in_metrics": 3,
+    "latest_checkpoint": "results/training/experiments/nafnet_sca_scratch_30ep_20261120_run01/checkpoints/latest.pth",
+    "best_checkpoint": "results/training/experiments/nafnet_sca_scratch_30ep_20261120_run01/checkpoints/best_psnr.pth",
+    "was_running_at_elevated_process_query": true,
+    "stopped_after_verifying_epoch3_latest_checkpoint": true,
+    "uncheckpointed_epoch4_work_discarded": true,
+    "epoch3_latest_checkpoint_bytes_preserved": 209975343
+  },
+  "system": {
+    "free_ram_mib_before_stop": 57.8,
+    "free_ram_mib_after_stop": 4913.3,
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_utilization_percent_before_stop": 100,
+    "gpu_memory_used_mib_before_stop": 5908,
+    "gpu_memory_total_mib": 6141,
+    "gpu_temperature_c_before_stop": 53,
+    "gpu_power_w_before_stop": 21.41,
+    "gpu_memory_used_mib_after_stop": 3247,
+    "gpu_temperature_c_after_stop": 54,
+    "gpu_power_w_after_stop": 24.39,
+    "warm_start_batch_after_stop": 183,
+    "warm_start_rolling_seconds_per_batch_after_stop": 2.8
+  },
+  "actions": {
+    "training_configuration_modified": false,
+    "warm_start_training_process_terminated": false,
+    "obsolete_scratch_process_terminated_after_checkpoint_verification": true,
+    "new_training_or_inference_process_launched": false,
+    "dataset_or_split_modified": false,
+    "official_test_used": false
+  },
+  "application": {
+    "backend_and_frontend_implemented": true,
+    "trained_sca_checkpoint_available_in_final_run_at_snapshot": false,
+    "actual_inference_tested": false,
+    "browser_acceptance_tested": false
+  },
+  "follow_up": {
+    "epoch1_completed": true,
+    "epoch1_training_pairs": 1725,
+    "epoch1_batches": 432,
+    "epoch1_training_loss": -27.297632217407227,
+    "epoch1_quick_validation_images": 16,
+    "epoch1_quick_validation_loss": -25.28424835205078,
+    "epoch1_quick_validation_psnr_db": 25.284583926200867,
+    "epoch1_quick_validation_ssim": 0.7520506493747234,
+    "epoch1_full_validation": false,
+    "epoch1_checkpoint_duration_minutes": 34.12,
+    "checkpoint_has_optimizer_scheduler_rng": true,
+    "checkpoint_total_schedule_steps": 12960,
+    "local_api_prediction": {
+      "http_status": 200,
+      "input": "GOPRO_Large/train/GOPR0374_11_00/blur/000001.png",
+      "output": "results/application/nafnet_sca_validation_sample_restored.png",
+      "processing_seconds": 1.3531,
+      "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "dimensions": [1280, 720],
+      "browser_ui": "not tested; computer-use runtime initialization failed"
+    },
+    "temporary_server_stopped_before_resume": true,
+    "same_experiment_resumed": true,
+    "resume_command": "python scripts/train_final_sca.py --optimized-metrics --workers 0",
+    "resumed_experiment_current_epoch": 2,
+    "resumed_experiment_current_batch_at_latest_sample": 290,
+    "resumed_experiment_batches_per_epoch": 432,
+    "resumed_training_process_pid": 29420,
+    "available_ram_mib_at_latest_sample": 5633.9
+  }
+}

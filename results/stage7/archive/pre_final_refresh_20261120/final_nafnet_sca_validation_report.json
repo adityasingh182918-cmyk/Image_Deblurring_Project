@@ -1,0 +1,100 @@
+{
+  "experiment_id": "nafnet_sca_final_20261120_run02",
+  "official_test_used": false,
+  "validation_pairs": 378,
+  "quick_metrics": [
+    {
+      "epoch": 1,
+      "validation_loss": -25.28424835205078,
+      "psnr": 25.284583926200867,
+      "ssim": 0.7520506493747234,
+      "images": 16
+    },
+    {
+      "epoch": 2,
+      "validation_loss": -25.29054033756256,
+      "psnr": 25.291244387626648,
+      "ssim": 0.7517749909311533,
+      "images": 16
+    },
+    {
+      "epoch": 3,
+      "validation_loss": -25.39394247531891,
+      "psnr": 25.395269513130188,
+      "ssim": 0.753046678379178,
+      "images": 16
+    },
+    {
+      "epoch": 4,
+      "validation_loss": -25.41581892967224,
+      "psnr": 25.42015314102173,
+      "ssim": 0.7525876108556986,
+      "images": 16
+    },
+    {
+      "epoch": 5,
+      "validation_loss": -25.483460545539856,
+      "psnr": 25.483919262886047,
+      "ssim": 0.7553649302572012,
+      "images": 16
+    },
+    {
+      "epoch": 6,
+      "validation_loss": -25.498554468154907,
+      "psnr": 25.500680446624756,
+      "ssim": 0.7576417997479439,
+      "images": 16
+    },
+    {
+      "epoch": 7,
+      "validation_loss": -25.567851066589355,
+      "psnr": 25.57095158100128,
+      "ssim": 0.7556505296379328,
+      "images": 16
+    },
+    {
+      "epoch": 8,
+      "validation_loss": -25.577219247817993,
+      "psnr": 25.579931020736694,
+      "ssim": 0.7569312285631895,
+      "images": 16
+    },
+    {
+      "epoch": 9,
+      "validation_loss": -25.727781057357788,
+      "psnr": 25.730595111846924,
+      "ssim": 0.7604940682649612,
+      "images": 16
+    },
+    {
+      "epoch": 10,
+      "validation_loss": -25.714349269866943,
+      "psnr": 25.71520972251892,
+      "ssim": 0.7616634462028742,
+      "images": 16
+    }
+  ],
+  "full_metrics": [
+    {
+      "epoch": 5,
+      "validation_loss": -25.576010769637172,
+      "psnr": 25.57638551318456,
+      "ssim": 0.7767738831579369,
+      "images": 378
+    },
+    {
+      "epoch": 10,
+      "validation_loss": -25.800823302496045,
+      "psnr": 25.80189455627764,
+      "ssim": 0.7817077606758743,
+      "images": 378
+    }
+  ],
+  "best_full_validation_epoch": 10,
+  "best_full_validation_psnr": 25.80189455627764,
+  "plots": [
+    "validation_loss.png",
+    "validation_psnr.png",
+    "validation_ssim.png"
+  ]
+}

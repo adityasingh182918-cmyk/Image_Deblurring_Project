@@ -1,0 +1,9 @@
+{
+  "experiment_id": "unet_gopro_30ep_run01",
+  "status": "COMPLETED",
+  "last_completed_epoch": 30,
+  "global_step": 12960,
+  "updated_utc": "2026-11-26T17:12:30Z",
+  "errors": [],
+  "epochs_recorded": 30
+}

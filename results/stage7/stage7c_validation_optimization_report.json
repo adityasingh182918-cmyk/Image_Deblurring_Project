@@ -1,0 +1,51 @@
+{
+  "status": "PASS_WITH_GPU_PARITY",
+  "ssim_reference": "skimage.structural_similarity(data_range=1.0, gaussian_weights=True, use_sample_covariance=False, channel_axis=-1)",
+  "ssim_torch": "11x11 separable-equivalent Gaussian outer product (sigma=1.5, truncate=3.5), valid-center crop, population covariance, RGB mean",
+  "tolerance_abs": 0.0001,
+  "cpu_real_pair_parity": {
+    "sample_count": 3,
+    "max_abs_diff": 9.298324584960938e-06,
+    "status": "PASS"
+  },
+  "gpu_real_pair_parity": {
+    "sample_count": 3,
+    "max_ssim_abs_diff": 7.927417755126953e-06,
+    "max_psnr_abs_diff": 3.676174909372776e-06,
+    "peak_allocated_mib": 219.16455078125,
+    "status": "PASS"
+  },
+  "validation_loop": {
+    "inference_mode": true,
+    "metric_syncs": "single final scalar transfer after validation",
+    "gpu_psnr": true,
+    "gpu_ssim": true,
+    "progress_bar": "Validation: 1/N ... N/N; unit=image"
+  },
+  "dataloader_benchmark": {
+    "pairs_each": 96,
+    "fastest": {
+      "workers": 0,
+      "pin_memory": true,
+      "pairs": 96,
+      "batches": 24,
+      "seconds": 4.913629099988611,
+      "pairs_per_second": 19.537494191456677,
+      "batch_milliseconds": 204.7345458328588
+    },
+    "workers_0_pinned_vs_unpinned_ratio": 0.9929303840002109,
+    "recommendation": "num_workers=0, pin_memory=True, non_blocking CUDA transfer"
+  },
+  "current_interrupted_scratch_run": {
+    "experiment_id": "nafnet_sca_scratch_30ep_20261120_run01",
+    "completed_epochs": 0,
+    "checkpoint_created": false,
+    "preserved": true
+  },
+  "training_policy": "Full validation is used at epochs 5,10,15,20,25,30; fixed 16-image quick validation runs every epoch and is explicitly kept separate. All full images remain 1280x720. Full-validation best checkpoint is selected only using full-validation PSNR.",
+  "limitations": [
+    "GPU metric parity was tested on three real full-resolution validation pairs; broader parity sampling can be extended after training starts.",
+    "Training and inference with trained NAFNet-SCA are not yet verified."
+  ],
+  "official_test_used": false
+}

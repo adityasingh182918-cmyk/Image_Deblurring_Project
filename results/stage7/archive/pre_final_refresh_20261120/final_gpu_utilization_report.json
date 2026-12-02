@@ -1,0 +1,8 @@
+{
+  "samples": 954,
+  "utilization_mean_percent": 71.79769392033543,
+  "utilization_peak_percent": 100,
+  "temperature_peak_c": 68,
+  "power_mean_w": 35.48931865828092,
+  "raw_samples": "results\\training\\experiments\\nafnet_sca_final_20261120_run02\\logs\\resource_monitor.jsonl"
+}

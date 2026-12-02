@@ -1,0 +1,15 @@
+{
+  "experiment_id": "nafnet_sca_scratch_30ep_20261120_run01",
+  "status": "RUNNING",
+  "started_utc": "2026-11-19T20:01:04.782804+00:00",
+  "model": "NAFNet-SCA",
+  "initialization": "scratch",
+  "epochs_planned": 30,
+  "epochs_completed": 0,
+  "official_test_used": false,
+  "preflight": "PASS (13/13)",
+  "checkpoint_latest": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01\\checkpoints\\latest.pth",
+  "checkpoint_best": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01\\checkpoints\\best_psnr.pth",
+  "monitor_samples": [],
+  "epoch_metrics": []
+}

@@ -1,0 +1,12 @@
+{
+  "experiment_id": "nafnet_sa_gopro_30ep_run01",
+  "model": "NAFNet-SA",
+  "status": "PREFLIGHT_FAILED",
+  "last_completed_epoch": 8,
+  "global_step": 3456,
+  "updated_utc": "2026-11-26T23:39:47.002596+00:00",
+  "official_test_used": false,
+  "errors": [
+    "One or more preflight checks failed; training did not start."
+  ]
+}

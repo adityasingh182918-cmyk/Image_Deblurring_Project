@@ -1,0 +1,154 @@
+{
+  "status": "PASS",
+  "checks_passed": 10,
+  "checks_total": 10,
+  "checks": [
+    {
+      "name": "Disk capacity for checkpoints",
+      "passed": true,
+      "details": "18.03 GiB free; 3 GiB safety reserve required"
+    },
+    {
+      "name": "Saved sequence split manifest",
+      "passed": true,
+      "details": "1725 train, 378 held-out validation; official 1111-pair test excluded"
+    },
+    {
+      "name": "Four common training configurations",
+      "passed": true,
+      "details": "batch=4, patch=256, FP32, 20 epochs, 8,640 steps"
+    },
+    {
+      "name": "Existing architecture configuration files",
+      "passed": true,
+      "details": "all four registered model references load; baseline width32 topology verified"
+    },
+    {
+      "name": "Separate model checkpoint directories",
+      "passed": true,
+      "details": "[WindowsPath('C:/Users/Lenovo/Desktop/Image project/results/training/nafnet'), WindowsPath('C:/Users/Lenovo/Desktop/Image project/results/training/nafnet_sa'), WindowsPath('C:/Users/Lenovo/Desktop/Image project/results/training/nafnet_ca'), WindowsPath('C:/Users/Lenovo/Desktop/Image project/results/training/nafnet_sca')]"
+    },
+    {
+      "name": "CUDA RTX 4050 availability",
+      "passed": true,
+      "details": "{'available': True, 'runtime': '12.6', 'gpu': 'NVIDIA GeForce RTX 4050 Laptop GPU', 'vram_bytes': 6438780928, 'allocated_bytes': 0}"
+    },
+    {
+      "name": "Train/validation DataLoader manifests",
+      "passed": true,
+      "details": "train 1725 pairs / 432 batches; val 378 pairs / 378 batches"
+    },
+    {
+      "name": "Real training batch shape and range",
+      "passed": true,
+      "details": "blur=(4, 3, 256, 256) sharp=(4, 3, 256, 256); sample=GOPR0372_07_00/000047"
+    },
+    {
+      "name": "Optimizer and scheduler settings",
+      "passed": true,
+      "details": "['NAFNet: AdamW/scheduler ok', 'NAFNet-SA: AdamW/scheduler ok', 'NAFNet-CA: AdamW/scheduler ok', 'NAFNet-SCA: AdamW/scheduler ok']"
+    },
+    {
+      "name": "Real-data forward/backward smoke test",
+      "passed": true,
+      "details": "[{'model': 'NAFNet', 'finite': True, 'loss': -13.631107330322266, 'shape': [4, 3, 256, 256], 'elapsed_seconds': 0.802328599995235, 'peak_allocated_bytes': 3931857408, 'peak_reserved_bytes': 4265607168, 'optimizer_step_performed': False}, {'model': 'NAFNet-SA', 'finite': True, 'loss': -21.13279914855957, 'shape': [4, 3, 256, 256], 'elapsed_seconds': 0.4166712999867741, 'peak_allocated_bytes': 4166076928, 'peak_reserved_bytes': 4510973952, 'optimizer_step_performed': False}, {'model': 'NAFNet-CA', 'finite': True, 'loss': -20.780040740966797, 'shape': [4, 3, 256, 256], 'elapsed_seconds': 0.4019232999999076, 'peak_allocated_bytes': 4161484800, 'peak_reserved_bytes': 4458545152, 'optimizer_step_performed': False}, {'model': 'NAFNet-SCA', 'finite': True, 'loss': -23.138925552368164, 'shape': [4, 3, 256, 256], 'elapsed_seconds': 0.4316936999966856, 'peak_allocated_bytes': 4425058304, 'peak_reserved_bytes': 4701814784, 'optimizer_step_performed': False}]"
+    }
+  ],
+  "details": {
+    "created_utc": "2026-11-19T19:04:31.440260+00:00",
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141, 57, 0, 51",
+    "ram_start": {
+      "total_bytes": 16873545728,
+      "available_bytes": 2621403136,
+      "load_percent": 84
+    },
+    "disk": {
+      "path": "C:\\Users\\Lenovo\\Desktop\\Image project",
+      "free_bytes": 19364913152,
+      "free_gib": 18.03498077392578
+    },
+    "cuda": {
+      "available": true,
+      "runtime": "12.6",
+      "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "vram_bytes": 6438780928,
+      "allocated_bytes": 0
+    },
+    "smoke_batch_source": [
+      "GOPR0372_07_00/000047",
+      "GOPR0372_07_00/000048",
+      "GOPR0372_07_00/000049",
+      "GOPR0372_07_00/000050"
+    ],
+    "real_data_smoke_test": [
+      {
+        "model": "NAFNet",
+        "finite": true,
+        "loss": -13.631107330322266,
+        "shape": [
+          4,
+          3,
+          256,
+          256
+        ],
+        "elapsed_seconds": 0.802328599995235,
+        "peak_allocated_bytes": 3931857408,
+        "peak_reserved_bytes": 4265607168,
+        "optimizer_step_performed": false
+      },
+      {
+        "model": "NAFNet-SA",
+        "finite": true,
+        "loss": -21.13279914855957,
+        "shape": [
+          4,
+          3,
+          256,
+          256
+        ],
+        "elapsed_seconds": 0.4166712999867741,
+        "peak_allocated_bytes": 4166076928,
+        "peak_reserved_bytes": 4510973952,
+        "optimizer_step_performed": false
+      },
+      {
+        "model": "NAFNet-CA",
+        "finite": true,
+        "loss": -20.780040740966797,
+        "shape": [
+          4,
+          3,
+          256,
+          256
+        ],
+        "elapsed_seconds": 0.4019232999999076,
+        "peak_allocated_bytes": 4161484800,
+        "peak_reserved_bytes": 4458545152,
+        "optimizer_step_performed": false
+      },
+      {
+        "model": "NAFNet-SCA",
+        "finite": true,
+        "loss": -23.138925552368164,
+        "shape": [
+          4,
+          3,
+          256,
+          256
+        ],
+        "elapsed_seconds": 0.4316936999966856,
+        "peak_allocated_bytes": 4425058304,
+        "peak_reserved_bytes": 4701814784,
+        "optimizer_step_performed": false
+      }
+    ],
+    "ram_end": {
+      "total_bytes": 16873545728,
+      "available_bytes": 1824489472,
+      "load_percent": 89
+    },
+    "gpu_end": "NVIDIA GeForce RTX 4050 Laptop GPU, 6141, 224, 66, 60"
+  },
+  "training_started": false,
+  "official_test_used": false
+}

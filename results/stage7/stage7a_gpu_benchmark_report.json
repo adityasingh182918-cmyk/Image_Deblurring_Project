@@ -1,0 +1,966 @@
+{
+  "stage": "7A",
+  "generated_utc": "2026-11-19T18:36:09.091714+00:00",
+  "environment": {
+    "python": "3.13.17 (tags/v3.13.17:64e080d, Oct 21 2026, 14:08:53) [MSC v.1944 64 bit (AMD64)]",
+    "pytorch": "2.14.1+cu126",
+    "torchvision": "0.29.1+cu126",
+    "cuda_runtime": "12.6",
+    "cuda_available": true,
+    "cpu_memory_start": {
+      "total_bytes": 16873545728,
+      "available_bytes": 4094124032,
+      "used_bytes": 12779421696,
+      "load_percent": 75
+    },
+    "gpu_start": {
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "memory_total_mib": 6141.0,
+      "memory_used_mib": 0.0,
+      "utilization_percent": 0.0,
+      "temperature_c": 49.0,
+      "power_w": 1.29
+    },
+    "gpu_name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_vram_bytes": 6438780928,
+    "gpu_vram_mib": 6140.5,
+    "device_capability": [
+      8,
+      9
+    ],
+    "torch_cuda_supported": true,
+    "gpu_telemetry_during_synthetic_matrix": {
+      "utilization_percent": {
+        "min": 0.0,
+        "max": 80.0,
+        "mean": 31.88888888888889
+      },
+      "memory_used_mib": {
+        "min": 0.0,
+        "max": 4823.0,
+        "mean": 1503.6944444444443
+      },
+      "temperature_c": {
+        "min": 50.0,
+        "max": 61.0,
+        "mean": 57.69444444444444
+      },
+      "power_w": {
+        "min": 1.5,
+        "max": 60.22,
+        "mean": 28.102777777777778
+      }
+    },
+    "cpu_memory_end": {
+      "total_bytes": 16873545728,
+      "available_bytes": 1765244928,
+      "used_bytes": 15108300800,
+      "load_percent": 89
+    },
+    "gpu_end": {
+      "name": "NVIDIA GeForce RTX 4050 Laptop GPU",
+      "memory_total_mib": 6141.0,
+      "memory_used_mib": 175.0,
+      "utilization_percent": 3.0,
+      "temperature_c": 62.0,
+      "power_w": 17.74
+    }
+  },
+  "pipeline": {
+    "dataset_root": "C:\\Users\\Lenovo\\Desktop\\Image project\\GOPRO_Large",
+    "split_manifest": "C:\\Users\\Lenovo\\Desktop\\Image project\\data\\splits\\sequence_splits.json",
+    "training_sequences": 18,
+    "training_pairs": 1725,
+    "validation_sequences": 4,
+    "validation_pairs": 378,
+    "official_test_sequences": 11,
+    "official_test_accessed": false,
+    "same_pipeline": true,
+    "loader": "src.data.GoProDeblurDataset + PairedImageTransform + torch DataLoader",
+    "loss": "temporary synthetic/real batch L1 only; no optimizer step",
+    "requirements_file": "C:\\Users\\Lenovo\\Desktop\\Image project\\requirements.txt",
+    "model_configs": [
+      "C:\\Users\\Lenovo\\Desktop\\Image project\\configs\\nafnet_gopro_width32.json",
+      "C:\\Users\\Lenovo\\Desktop\\Image project\\configs\\nafnet_gopro_width32_sa.json",
+      "C:\\Users\\Lenovo\\Desktop\\Image project\\configs\\nafnet_gopro_width32_ca.json",
+      "C:\\Users\\Lenovo\\Desktop\\Image project\\configs\\nafnet_gopro_width32_sca.json"
+    ],
+    "architecture_files": [
+      "C:\\Users\\Lenovo\\Desktop\\Image project\\src\\models\\nafnet.py",
+      "C:\\Users\\Lenovo\\Desktop\\Image project\\src\\models\\nafnet_sa.py",
+      "C:\\Users\\Lenovo\\Desktop\\Image project\\src\\models\\nafnet_ca.py",
+      "C:\\Users\\Lenovo\\Desktop\\Image project\\src\\models\\nafnet_sca.py"
+    ]
+  },
+  "synthetic_matrix": [
+    {
+      "model": "NAFNet",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 38.472000014735386,
+      "backward_ms": 61.259099980816245,
+      "step_ms": 97.48649998800829,
+      "peak_allocated_bytes": 1034051584,
+      "peak_reserved_bytes": 1111490560,
+      "finite": true,
+      "loss": 0.43205246329307556,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet",
+      "batch_size": 2,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 45.87780000292696,
+      "backward_ms": 78.29490001313388,
+      "step_ms": 124.17270001606084,
+      "peak_allocated_bytes": 1999636480,
+      "peak_reserved_bytes": 2229272576,
+      "finite": true,
+      "loss": 0.3919750154018402,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet",
+      "batch_size": 4,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 74.45200000074692,
+      "backward_ms": 154.71179998712614,
+      "step_ms": 229.11700000986457,
+      "peak_allocated_bytes": 3931856896,
+      "peak_reserved_bytes": 4225761280,
+      "finite": true,
+      "loss": 0.3793576657772064,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet",
+      "batch_size": 1,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 41.896300012012944,
+      "backward_ms": 79.27459999336861,
+      "step_ms": 121.17090000538155,
+      "peak_allocated_bytes": 2250322944,
+      "peak_reserved_bytes": 2510290944,
+      "finite": true,
+      "loss": 0.38018518686294556,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet",
+      "batch_size": 2,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 83.88049999484792,
+      "backward_ms": 179.4860000081826,
+      "step_ms": 263.33459999295883,
+      "peak_allocated_bytes": 4415269888,
+      "peak_reserved_bytes": 4951375872,
+      "finite": true,
+      "loss": 0.36204349994659424,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet",
+      "batch_size": 4,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "SKIPPED",
+      "reason": "conservative linear activation estimate 8421 MiB exceeds 72% VRAM safety budget"
+    },
+    {
+      "model": "NAFNet-SA",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 37.77769999578595,
+      "backward_ms": 62.263700005132705,
+      "step_ms": 100.04140000091866,
+      "peak_allocated_bytes": 1093144064,
+      "peak_reserved_bytes": 1174405120,
+      "finite": true,
+      "loss": 0.3378447890281677,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SA",
+      "batch_size": 2,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 46.00929998559877,
+      "backward_ms": 97.98479999881238,
+      "step_ms": 143.99409998441115,
+      "peak_allocated_bytes": 2116767744,
+      "peak_reserved_bytes": 2315255808,
+      "finite": true,
+      "loss": 0.33433979749679565,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SA",
+      "batch_size": 4,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 80.22050000727177,
+      "backward_ms": 177.65100000542589,
+      "step_ms": 257.87150001269765,
+      "peak_allocated_bytes": 4166076416,
+      "peak_reserved_bytes": 4471128064,
+      "finite": true,
+      "loss": 0.33411869406700134,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SA",
+      "batch_size": 1,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 48.91919999499805,
+      "backward_ms": 98.25310000451282,
+      "step_ms": 146.38319998630323,
+      "peak_allocated_bytes": 2383663616,
+      "peak_reserved_bytes": 2650800128,
+      "finite": true,
+      "loss": 0.33456745743751526,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SA",
+      "batch_size": 2,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "SKIPPED",
+      "reason": "conservative linear activation estimate 4546 MiB exceeds 72% VRAM safety budget"
+    },
+    {
+      "model": "NAFNet-SA",
+      "batch_size": 4,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "SKIPPED",
+      "reason": "conservative linear activation estimate 9093 MiB exceeds 72% VRAM safety budget"
+    },
+    {
+      "model": "NAFNet-CA",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 37.321299983887,
+      "backward_ms": 61.85889997868799,
+      "step_ms": 98.38069998659194,
+      "peak_allocated_bytes": 1108160000,
+      "peak_reserved_bytes": 1180696576,
+      "finite": true,
+      "loss": 0.33874648809432983,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-CA",
+      "batch_size": 2,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 42.86560000036843,
+      "backward_ms": 85.20950001548044,
+      "step_ms": 128.07510001584888,
+      "peak_allocated_bytes": 2125209088,
+      "peak_reserved_bytes": 2348810240,
+      "finite": true,
+      "loss": 0.3353271484375,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-CA",
+      "batch_size": 4,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 76.68910000938922,
+      "backward_ms": 164.82999999425374,
+      "step_ms": 241.23890002374537,
+      "peak_allocated_bytes": 4162027008,
+      "peak_reserved_bytes": 4424990720,
+      "finite": true,
+      "loss": 0.33499670028686523,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-CA",
+      "batch_size": 1,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 49.41839998355135,
+      "backward_ms": 89.29619999253191,
+      "step_ms": 138.1198999879416,
+      "peak_allocated_bytes": 2388741632,
+      "peak_reserved_bytes": 2636120064,
+      "finite": true,
+      "loss": 0.33656442165374756,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-CA",
+      "batch_size": 2,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "SKIPPED",
+      "reason": "conservative linear activation estimate 4556 MiB exceeds 72% VRAM safety budget"
+    },
+    {
+      "model": "NAFNet-CA",
+      "batch_size": 4,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "SKIPPED",
+      "reason": "conservative linear activation estimate 9112 MiB exceeds 72% VRAM safety budget"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 40.26400001021102,
+      "backward_ms": 72.54039999679662,
+      "step_ms": 112.75279999244958,
+      "peak_allocated_bytes": 1171721728,
+      "peak_reserved_bytes": 1247805440,
+      "finite": true,
+      "loss": 0.33408164978027344,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "batch_size": 2,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 47.766300005605444,
+      "backward_ms": 110.51580001367256,
+      "step_ms": 157.3608000180684,
+      "peak_allocated_bytes": 2251771392,
+      "peak_reserved_bytes": 2436890624,
+      "finite": true,
+      "loss": 0.3333258032798767,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "batch_size": 4,
+      "patch_size": 256,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 95.40879999985918,
+      "backward_ms": 184.8339999851305,
+      "step_ms": 280.2279999887105,
+      "peak_allocated_bytes": 4416163328,
+      "peak_reserved_bytes": 4703911936,
+      "finite": true,
+      "loss": 0.33531469106674194,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "batch_size": 1,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "PASS",
+      "forward_ms": 51.16579998866655,
+      "backward_ms": 119.3005999957677,
+      "step_ms": 169.39429999911226,
+      "peak_allocated_bytes": 2533610496,
+      "peak_reserved_bytes": 2797600768,
+      "finite": true,
+      "loss": 0.33486196398735046,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "batch_size": 2,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "SKIPPED",
+      "reason": "conservative linear activation estimate 4832 MiB exceeds 72% VRAM safety budget"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "batch_size": 4,
+      "patch_size": 384,
+      "precision": "FP32",
+      "status": "SKIPPED",
+      "reason": "conservative linear activation estimate 9665 MiB exceeds 72% VRAM safety budget"
+    },
+    {
+      "model": "NAFNet",
+      "batch_size": 1,
+      "patch_size": 512,
+      "precision": "FP32",
+      "status": "SKIPPED",
+      "reason": "predicted peak exceeds 60% VRAM safety threshold; larger patch optional"
+    },
+    {
+      "model": "NAFNet-SA",
+      "batch_size": 1,
+      "patch_size": 512,
+      "precision": "FP32",
+      "status": "SKIPPED",
+      "reason": "predicted peak exceeds 60% VRAM safety threshold; larger patch optional"
+    },
+    {
+      "model": "NAFNet-CA",
+      "batch_size": 1,
+      "patch_size": 512,
+      "precision": "FP32",
+      "status": "SKIPPED",
+      "reason": "predicted peak exceeds 60% VRAM safety threshold; larger patch optional"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "batch_size": 1,
+      "patch_size": 512,
+      "precision": "FP32",
+      "status": "SKIPPED",
+      "reason": "predicted peak exceeds 60% VRAM safety threshold; larger patch optional"
+    }
+  ],
+  "precision": [
+    {
+      "model": "NAFNet",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP32",
+      "forward_ms": 34.86949999933131,
+      "backward_ms": 49.98959999647923,
+      "step_ms": 83.99089999147691,
+      "peak_allocated_bytes": 1051090944,
+      "peak_reserved_bytes": 1132462080,
+      "finite": true,
+      "loss": 0.3553372025489807,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP16 autocast + GradScaler",
+      "forward_ms": 50.104000023566186,
+      "backward_ms": 86.55569999245927,
+      "step_ms": 136.65970001602545,
+      "peak_allocated_bytes": 697614848,
+      "peak_reserved_bytes": 721420288,
+      "finite": true,
+      "loss": 0.39859575033187866,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SA",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP32",
+      "forward_ms": 40.567300020484254,
+      "backward_ms": 60.20989999524318,
+      "step_ms": 100.77720001572743,
+      "peak_allocated_bytes": 1110183424,
+      "peak_reserved_bytes": 1195376640,
+      "finite": true,
+      "loss": 0.34009870886802673,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SA",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP16 autocast + GradScaler",
+      "forward_ms": 46.03789999964647,
+      "backward_ms": 71.06930000009015,
+      "step_ms": 117.00150000979193,
+      "peak_allocated_bytes": 750956544,
+      "peak_reserved_bytes": 792723456,
+      "finite": true,
+      "loss": 0.33672380447387695,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-CA",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP32",
+      "forward_ms": 35.99879998364486,
+      "backward_ms": 59.80980000458658,
+      "step_ms": 94.60979999857955,
+      "peak_allocated_bytes": 1108160000,
+      "peak_reserved_bytes": 1180696576,
+      "finite": true,
+      "loss": 0.337499737739563,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-CA",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP16 autocast + GradScaler",
+      "forward_ms": 47.86890000104904,
+      "backward_ms": 69.34640000690706,
+      "step_ms": 117.2153000079561,
+      "peak_allocated_bytes": 751319552,
+      "peak_reserved_bytes": 773849088,
+      "finite": true,
+      "loss": 0.34141597151756287,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP32",
+      "forward_ms": 43.19029999896884,
+      "backward_ms": 68.64829998812638,
+      "step_ms": 110.12460000347346,
+      "peak_allocated_bytes": 1171721728,
+      "peak_reserved_bytes": 1247805440,
+      "finite": true,
+      "loss": 0.3342677056789398,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP16 autocast + GradScaler",
+      "forward_ms": 59.86690000281669,
+      "backward_ms": 87.76319999014959,
+      "step_ms": 147.63009999296628,
+      "peak_allocated_bytes": 806112256,
+      "peak_reserved_bytes": 845152256,
+      "finite": true,
+      "loss": 0.3349226713180542,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    }
+  ],
+  "real_data": [
+    {
+      "model": "NAFNet",
+      "split": "train",
+      "batch_size": 1,
+      "patch_size": 256,
+      "status": "PASS",
+      "precision": "FP32",
+      "source_pair": "GOPR0372_07_00/000047",
+      "forward_ms": 30.790199991315603,
+      "backward_ms": 48.26440001488663,
+      "step_ms": 79.05460000620224,
+      "peak_allocated_bytes": 1051877376,
+      "peak_reserved_bytes": 1130364928,
+      "finite": true,
+      "loss": 0.2387029528617859,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet",
+      "split": "train",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP16 autocast + GradScaler",
+      "status": "PASS",
+      "forward_ms": 41.32350001600571,
+      "backward_ms": 55.187699996167794,
+      "step_ms": 95.62710000318475,
+      "peak_allocated_bytes": 698401280,
+      "peak_reserved_bytes": 1161822208,
+      "finite": true,
+      "loss": 0.23873814940452576,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SA",
+      "split": "train",
+      "batch_size": 1,
+      "patch_size": 256,
+      "status": "PASS",
+      "precision": "FP32",
+      "source_pair": "GOPR0372_07_00/000047",
+      "forward_ms": 34.85749999526888,
+      "backward_ms": 59.23779998556711,
+      "step_ms": 94.09529998083599,
+      "peak_allocated_bytes": 1110969856,
+      "peak_reserved_bytes": 1195376640,
+      "finite": true,
+      "loss": 0.04771135374903679,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SA",
+      "split": "train",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP16 autocast + GradScaler",
+      "status": "PASS",
+      "forward_ms": 44.981000013649464,
+      "backward_ms": 70.30719998874702,
+      "step_ms": 114.46730000898242,
+      "peak_allocated_bytes": 751742976,
+      "peak_reserved_bytes": 1224736768,
+      "finite": true,
+      "loss": 0.047714363783597946,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-CA",
+      "split": "train",
+      "batch_size": 1,
+      "patch_size": 256,
+      "status": "PASS",
+      "precision": "FP32",
+      "source_pair": "GOPR0372_07_00/000047",
+      "forward_ms": 37.25799999665469,
+      "backward_ms": 61.115499993320554,
+      "step_ms": 98.23360000154935,
+      "peak_allocated_bytes": 1108946432,
+      "peak_reserved_bytes": 1180696576,
+      "finite": true,
+      "loss": 0.07656746357679367,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-CA",
+      "split": "train",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP16 autocast + GradScaler",
+      "status": "PASS",
+      "forward_ms": 48.00660000182688,
+      "backward_ms": 70.04679998499341,
+      "step_ms": 118.0533999868203,
+      "peak_allocated_bytes": 752105984,
+      "peak_reserved_bytes": 1212153856,
+      "finite": true,
+      "loss": 0.07657144963741302,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "split": "train",
+      "batch_size": 1,
+      "patch_size": 256,
+      "status": "PASS",
+      "precision": "FP32",
+      "source_pair": "GOPR0372_07_00/000047",
+      "forward_ms": 40.09059999953024,
+      "backward_ms": 69.35750000411645,
+      "step_ms": 109.44810000364669,
+      "peak_allocated_bytes": 1172508160,
+      "peak_reserved_bytes": 1247805440,
+      "finite": true,
+      "loss": 0.04896492883563042,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "split": "train",
+      "batch_size": 1,
+      "patch_size": 256,
+      "precision": "FP16 autocast + GradScaler",
+      "status": "PASS",
+      "forward_ms": 54.864600009750575,
+      "backward_ms": 86.64269998553209,
+      "step_ms": 141.50729999528266,
+      "peak_allocated_bytes": 806898688,
+      "peak_reserved_bytes": 1279262720,
+      "finite": true,
+      "loss": 0.04896626994013786,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet",
+      "split": "train",
+      "batch_size": 4,
+      "patch_size": 256,
+      "status": "PASS",
+      "precision": "FP32",
+      "source_pairs": [
+        "GOPR0372_07_00/000047",
+        "GOPR0372_07_00/000048",
+        "GOPR0372_07_00/000049",
+        "GOPR0372_07_00/000050"
+      ],
+      "forward_ms": 73.22369999019429,
+      "backward_ms": 155.4020999756176,
+      "step_ms": 228.5498999990523,
+      "peak_allocated_bytes": 3949552640,
+      "peak_reserved_bytes": 4246732800,
+      "finite": true,
+      "loss": 0.19287344813346863,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SA",
+      "split": "train",
+      "batch_size": 4,
+      "patch_size": 256,
+      "status": "PASS",
+      "precision": "FP32",
+      "source_pairs": [
+        "GOPR0372_07_00/000047",
+        "GOPR0372_07_00/000048",
+        "GOPR0372_07_00/000049",
+        "GOPR0372_07_00/000050"
+      ],
+      "forward_ms": 78.3614999963902,
+      "backward_ms": 174.76609998266213,
+      "step_ms": 253.12759997905232,
+      "peak_allocated_bytes": 4183903232,
+      "peak_reserved_bytes": 4492099584,
+      "finite": true,
+      "loss": 0.0750877857208252,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-CA",
+      "split": "train",
+      "batch_size": 4,
+      "patch_size": 256,
+      "status": "PASS",
+      "precision": "FP32",
+      "source_pairs": [
+        "GOPR0372_07_00/000047",
+        "GOPR0372_07_00/000048",
+        "GOPR0372_07_00/000049",
+        "GOPR0372_07_00/000050"
+      ],
+      "forward_ms": 77.54389999900013,
+      "backward_ms": 165.17029999522492,
+      "step_ms": 242.6604999927804,
+      "peak_allocated_bytes": 4162945536,
+      "peak_reserved_bytes": 4424990720,
+      "finite": true,
+      "loss": 0.08403909206390381,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    },
+    {
+      "model": "NAFNet-SCA",
+      "split": "train",
+      "batch_size": 4,
+      "patch_size": 256,
+      "status": "PASS",
+      "precision": "FP32",
+      "source_pairs": [
+        "GOPR0372_07_00/000047",
+        "GOPR0372_07_00/000048",
+        "GOPR0372_07_00/000049",
+        "GOPR0372_07_00/000050"
+      ],
+      "forward_ms": 85.10239998577163,
+      "backward_ms": 184.4586000079289,
+      "step_ms": 269.48279998032376,
+      "peak_allocated_bytes": 4417081856,
+      "peak_reserved_bytes": 4703911936,
+      "finite": true,
+      "loss": 0.05495014041662216,
+      "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+    }
+  ],
+  "loader_benchmarks": [
+    {
+      "workers": 0,
+      "pin_memory": false,
+      "samples": 32,
+      "elapsed_seconds": 1.1694547999941278,
+      "samples_per_second": 27.36317812382375,
+      "cpu_ram": {
+        "total_bytes": 16873545728,
+        "available_bytes": 2501488640,
+        "used_bytes": 14372057088,
+        "load_percent": 85
+      }
+    },
+    {
+      "workers": 0,
+      "pin_memory": true,
+      "samples": 32,
+      "elapsed_seconds": 1.160055000014836,
+      "samples_per_second": 27.584898991505362,
+      "cpu_ram": {
+        "total_bytes": 16873545728,
+        "available_bytes": 2500775936,
+        "used_bytes": 14372769792,
+        "load_percent": 85
+      }
+    },
+    {
+      "workers": 2,
+      "pin_memory": false,
+      "samples": 32,
+      "elapsed_seconds": 5.403242500004126,
+      "samples_per_second": 5.922369762226213,
+      "cpu_ram": {
+        "total_bytes": 16873545728,
+        "available_bytes": 1827201024,
+        "used_bytes": 15046344704,
+        "load_percent": 89
+      }
+    },
+    {
+      "workers": 2,
+      "pin_memory": true,
+      "samples": 32,
+      "elapsed_seconds": 5.539017500006594,
+      "samples_per_second": 5.777197851417134,
+      "cpu_ram": {
+        "total_bytes": 16873545728,
+        "available_bytes": 1813741568,
+        "used_bytes": 15059804160,
+        "load_percent": 89
+      }
+    }
+  ],
+  "optimizations": {
+    "channels_last": [
+      {
+        "model": "NAFNet",
+        "forward_ms": 46.11310001928359,
+        "backward_ms": 98.65189998527057,
+        "step_ms": 144.76500000455417,
+        "peak_allocated_bytes": 1057367040,
+        "peak_reserved_bytes": 1128267776,
+        "finite": true,
+        "loss": 0.41369566321372986,
+        "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+      },
+      {
+        "model": "NAFNet-SA",
+        "forward_ms": 37.91859999182634,
+        "backward_ms": 65.62099998700432,
+        "step_ms": 102.37559999222867,
+        "peak_allocated_bytes": 1120928768,
+        "peak_reserved_bytes": 1191182336,
+        "finite": true,
+        "loss": 0.35164546966552734,
+        "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+      },
+      {
+        "model": "NAFNet-CA",
+        "forward_ms": 42.542200011666864,
+        "backward_ms": 71.35399998514913,
+        "step_ms": 113.896199996816,
+        "peak_allocated_bytes": 1118905344,
+        "peak_reserved_bytes": 1184890880,
+        "finite": true,
+        "loss": 0.33774685859680176,
+        "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+      },
+      {
+        "model": "NAFNet-SCA",
+        "forward_ms": 44.795599998906255,
+        "backward_ms": 81.15370001178235,
+        "step_ms": 125.9493000106886,
+        "peak_allocated_bytes": 1182467072,
+        "peak_reserved_bytes": 1245708288,
+        "finite": true,
+        "loss": 0.33386170864105225,
+        "timing_method": "1 warm-up + median of 2 forward/backward measurements"
+      }
+    ],
+    "gradient_accumulation": {
+      "method": "two real batch-1 microsteps, loss divided by 2; no optimizer update",
+      "effective_batch": 2,
+      "two_microsteps_ms": 224.69920001458377,
+      "finite_gradients": true
+    },
+    "gradient_checkpointing": {
+      "status": "NOT_TESTED",
+      "reason": "No configuration required checkpointing under measured stable configurations; avoid invasive model changes."
+    }
+  },
+  "epoch_estimates": {
+    "NAFNet": {
+      "basis": "estimate from actual FP32 batch-4 256 patch forward/backward measurement plus measured best loader throughput; excludes optimizer update, validation, checkpoints, scheduling, startup and variance",
+      "seconds_per_epoch_estimate": 161.26777164414034,
+      "minutes_per_epoch_estimate": 2.687796194069006,
+      "20_epochs_hours_estimate": 0.8959320646896686,
+      "30_epochs_hours_estimate": 1.343898097034503,
+      "50_epochs_hours_estimate": 2.2398301617241714
+    },
+    "NAFNet-SA": {
+      "basis": "estimate from actual FP32 batch-4 256 patch forward/backward measurement plus measured best loader throughput; excludes optimizer update, validation, checkpoints, scheduling, startup and variance",
+      "seconds_per_epoch_estimate": 171.88533803550035,
+      "minutes_per_epoch_estimate": 2.864755633925006,
+      "20_epochs_hours_estimate": 0.9549185446416686,
+      "30_epochs_hours_estimate": 1.432377816962503,
+      "50_epochs_hours_estimate": 2.3872963616041716
+    },
+    "NAFNet-CA": {
+      "basis": "estimate from actual FP32 batch-4 256 patch forward/backward measurement plus measured best loader throughput; excludes optimizer update, validation, checkpoints, scheduling, startup and variance",
+      "seconds_per_epoch_estimate": 167.36355084143088,
+      "minutes_per_epoch_estimate": 2.789392514023848,
+      "20_epochs_hours_estimate": 0.929797504674616,
+      "30_epochs_hours_estimate": 1.394696257011924,
+      "50_epochs_hours_estimate": 2.32449376168654
+    },
+    "NAFNet-SCA": {
+      "basis": "estimate from actual FP32 batch-4 256 patch forward/backward measurement plus measured best loader throughput; excludes optimizer update, validation, checkpoints, scheduling, startup and variance",
+      "seconds_per_epoch_estimate": 178.95078443604962,
+      "minutes_per_epoch_estimate": 2.98251307393416,
+      "20_epochs_hours_estimate": 0.9941710246447201,
+      "30_epochs_hours_estimate": 1.49125653696708,
+      "50_epochs_hours_estimate": 2.4854275616118002
+    }
+  },
+  "failures": [],
+  "recommendations": {
+    "dataloader": {
+      "workers": 0,
+      "pin_memory": true,
+      "basis": "highest measured throughput over first 32 actual training-set crops; small benchmark, validate sustained run stability"
+    },
+    "patch_size": 256,
+    "batch_size": 4,
+    "batch_size_stable_fp32_by_model": {
+      "NAFNet": 4,
+      "NAFNet-SA": 4,
+      "NAFNet-CA": 4,
+      "NAFNet-SCA": 4
+    },
+    "precision": "FP32 shared conservative default; AMP did not show a consistent speed advantage across all four models",
+    "channels_last": "do not enable by default; measured speed advantage was inconsistent or absent",
+    "gradient_accumulation": "use only if a larger physical batch does not fit; benchmark records two real microsteps without optimizer update",
+    "stage7b": "Use the selected patch/batch as a starting point, monitor VRAM during the first actual optimizer update, and compare validation metrics; 7A cannot establish restoration quality"
+  },
+  "real_batch_rates": {
+    "NAFNet": {
+      "batch_size": 4,
+      "step_seconds": 0.2285498999990523
+    },
+    "NAFNet-SA": {
+      "batch_size": 4,
+      "step_seconds": 0.2531275999790523
+    },
+    "NAFNet-CA": {
+      "batch_size": 4,
+      "step_seconds": 0.2426604999927804
+    },
+    "NAFNet-SCA": {
+      "batch_size": 4,
+      "step_seconds": 0.26948279998032376
+    }
+  },
+  "status": "PASS",
+  "safety_notes": [
+    "No optimizer steps, epochs, or checkpoint writes were performed.",
+    "Only train split sequences were read for real-data benchmarks; validation/test images were not used.",
+    "Synthetic configurations are conservatively skipped when estimated memory exceeds the set safety margin."
+  ]
+}

@@ -1,0 +1,144 @@
+{
+  "generated_utc": "2026-11-26T15:48:03.051136+00:00",
+  "scope": "architecture verification only; no optimizer updates or training",
+  "environment": {
+    "python": "3.13.17",
+    "pytorch": "2.14.1+cu126",
+    "torch_cuda_runtime": "12.6",
+    "cuda_available": true,
+    "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "gpu_total_vram_bytes": 6438780928
+  },
+  "architecture": {
+    "input_channels": 3,
+    "output_channels": 3,
+    "encoder_channels": [
+      64,
+      128,
+      256,
+      512
+    ],
+    "bottleneck_channels": 1024,
+    "encoder_stages": 4,
+    "decoder_stages": 4,
+    "parameters": 31037763,
+    "trainable_parameters": 31037763
+  },
+  "CPU forward 256x256": {
+    "input_shape": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "output_shape": [
+      1,
+      3,
+      256,
+      256
+    ],
+    "seconds": 0.3904181000000335,
+    "finite": true,
+    "rgb_channels": true
+  },
+  "Odd-size CPU dimensions 255x257": {
+    "input_shape": [
+      1,
+      3,
+      255,
+      257
+    ],
+    "output_shape": [
+      1,
+      3,
+      255,
+      257
+    ],
+    "seconds": 0.33419789999993554,
+    "finite": true,
+    "rgb_channels": true
+  },
+  "cuda_memory_before_tests": {
+    "free_bytes": 5176819712,
+    "total_bytes": 6438780928,
+    "free_mib": 4937.0
+  },
+  "cuda_batch4_256": {
+    "input_shape": [
+      4,
+      3,
+      256,
+      256
+    ],
+    "output_shape": [
+      4,
+      3,
+      256,
+      256
+    ],
+    "seconds_forward_backward": 0.7176108999999542,
+    "loss": 0.13989348709583282,
+    "finite_output": true,
+    "finite_gradients": true,
+    "gradient_tensors_checked": 64,
+    "peak_allocated_bytes": 1645404160,
+    "peak_reserved_bytes": 2503999488
+  },
+  "full_resolution_cuda": {
+    "status": "PASS",
+    "input_shape": [
+      1,
+      3,
+      720,
+      1280
+    ],
+    "output_shape": [
+      1,
+      3,
+      720,
+      1280
+    ],
+    "seconds": 0.23598519999995915,
+    "finite": true,
+    "peak_allocated_bytes": 1760581632,
+    "peak_reserved_bytes": 2480930816
+  },
+  "checks": [
+    {
+      "name": "Import, config load, and model initialization",
+      "status": "PASS",
+      "details": "U-Net imports and initializes from configs/unet_gopro.json"
+    },
+    {
+      "name": "Parameter count",
+      "status": "PASS",
+      "details": "31,037,763 total; 31,037,763 trainable"
+    },
+    {
+      "name": "CPU forward 256x256",
+      "status": "PASS",
+      "details": "(1, 3, 256, 256) -> (1, 3, 256, 256) in 0.390s; finite=True; RGB=True"
+    },
+    {
+      "name": "Odd-size CPU dimensions 255x257",
+      "status": "PASS",
+      "details": "(1, 3, 255, 257) -> (1, 3, 255, 257) in 0.334s; finite=True; RGB=True"
+    },
+    {
+      "name": "Batch-4 CUDA 256x256 forward/backward",
+      "status": "PASS",
+      "details": "(4, 3, 256, 256) -> (4, 3, 256, 256); finite output=True; finite gradients=True; peak allocated=1.53 GiB; reserved=2.33 GiB; no optimizer step"
+    },
+    {
+      "name": "CUDA RGB channel verification",
+      "status": "PASS",
+      "details": "3 output channels"
+    },
+    {
+      "name": "Full-resolution CUDA forward 1280x720",
+      "status": "PASS",
+      "details": "(1, 3, 720, 1280) -> (1, 3, 720, 1280) in 0.24s; finite=True; peak allocated=1.64 GiB; reserved=2.31 GiB"
+    }
+  ],
+  "overall_status": "PASS"
+}

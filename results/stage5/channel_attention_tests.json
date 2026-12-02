@@ -1,0 +1,132 @@
+{
+  "created_utc": "2026-11-19T18:18:41.860933+00:00",
+  "overall_pass": true,
+  "cases": [
+    [
+      1,
+      1,
+      8,
+      8
+    ],
+    [
+      4,
+      8,
+      31,
+      19
+    ],
+    [
+      1,
+      32,
+      64,
+      40
+    ],
+    [
+      4,
+      3,
+      1,
+      5
+    ]
+  ],
+  "checks": [
+    {
+      "name": "Case 1: shape preservation",
+      "passed": true,
+      "details": "input=(1, 1, 8, 8), output=(1, 1, 8, 8), weights=(1, 1, 1, 1)"
+    },
+    {
+      "name": "Case 1: hidden dimension floor",
+      "passed": true,
+      "details": "hidden_channels=1"
+    },
+    {
+      "name": "Case 1: finite outputs",
+      "passed": true,
+      "details": "refined features and channel weights are finite"
+    },
+    {
+      "name": "Case 1: sigmoid weight bounds",
+      "passed": true,
+      "details": "range=[0.500000,0.500000]"
+    },
+    {
+      "name": "Case 1: backward gradients",
+      "passed": true,
+      "details": "input and both fully connected layers have finite gradients"
+    },
+    {
+      "name": "Case 2: shape preservation",
+      "passed": true,
+      "details": "input=(4, 8, 31, 19), output=(4, 8, 31, 19), weights=(4, 8, 1, 1)"
+    },
+    {
+      "name": "Case 2: hidden dimension floor",
+      "passed": true,
+      "details": "hidden_channels=1"
+    },
+    {
+      "name": "Case 2: finite outputs",
+      "passed": true,
+      "details": "refined features and channel weights are finite"
+    },
+    {
+      "name": "Case 2: sigmoid weight bounds",
+      "passed": true,
+      "details": "range=[0.497077,0.503056]"
+    },
+    {
+      "name": "Case 2: backward gradients",
+      "passed": true,
+      "details": "input and both fully connected layers have finite gradients"
+    },
+    {
+      "name": "Case 3: shape preservation",
+      "passed": true,
+      "details": "input=(1, 32, 64, 40), output=(1, 32, 64, 40), weights=(1, 32, 1, 1)"
+    },
+    {
+      "name": "Case 3: hidden dimension floor",
+      "passed": true,
+      "details": "hidden_channels=2"
+    },
+    {
+      "name": "Case 3: finite outputs",
+      "passed": true,
+      "details": "refined features and channel weights are finite"
+    },
+    {
+      "name": "Case 3: sigmoid weight bounds",
+      "passed": true,
+      "details": "range=[0.498752,0.501297]"
+    },
+    {
+      "name": "Case 3: backward gradients",
+      "passed": true,
+      "details": "input and both fully connected layers have finite gradients"
+    },
+    {
+      "name": "Case 4: shape preservation",
+      "passed": true,
+      "details": "input=(4, 3, 1, 5), output=(4, 3, 1, 5), weights=(4, 3, 1, 1)"
+    },
+    {
+      "name": "Case 4: hidden dimension floor",
+      "passed": true,
+      "details": "hidden_channels=1"
+    },
+    {
+      "name": "Case 4: finite outputs",
+      "passed": true,
+      "details": "refined features and channel weights are finite"
+    },
+    {
+      "name": "Case 4: sigmoid weight bounds",
+      "passed": true,
+      "details": "range=[0.353221,0.525718]"
+    },
+    {
+      "name": "Case 4: backward gradients",
+      "passed": true,
+      "details": "input and both fully connected layers have finite gradients"
+    }
+  ]
+}

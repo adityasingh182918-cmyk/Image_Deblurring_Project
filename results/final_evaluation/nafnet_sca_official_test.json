@@ -1,0 +1,40 @@
+{
+  "status": "COMPLETED",
+  "evaluated_utc": "2026-11-20T00:53:52.434294+00:00",
+  "split": "official_test",
+  "official_test_used": true,
+  "pairs": 1111,
+  "sequences": [
+    "GOPR0384_11_00",
+    "GOPR0384_11_05",
+    "GOPR0385_11_01",
+    "GOPR0396_11_00",
+    "GOPR0410_11_00",
+    "GOPR0854_11_00",
+    "GOPR0862_11_00",
+    "GOPR0868_11_00",
+    "GOPR0869_11_00",
+    "GOPR0871_11_00",
+    "GOPR0881_11_01"
+  ],
+  "model": "NAFNet-SCA",
+  "checkpoint": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_final_20261120_run02\\checkpoints\\best_psnr.pth",
+  "checkpoint_epoch": 30,
+  "global_step": 12960,
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "precision": "FP32",
+  "metrics": {
+    "loss": -26.881155918784017,
+    "psnr_db": 26.88841894271672,
+    "ssim": 0.8228408241196863
+  },
+  "timing": {
+    "total_seconds": 459.19739590000245,
+    "inference_seconds": 393.1784216001688,
+    "mean_inference_seconds_per_image": 0.3538959690370556,
+    "images_per_second": 2.8256891501787416
+  },
+  "peak_allocated_vram_bytes": 1059808256,
+  "peak_reserved_vram_bytes": 1560281088,
+  "metric_definition": "Project PSNRLoss, clipped RGB PSNR (data_range=1), skimage-compatible RGB SSIM; native-resolution images."
+}

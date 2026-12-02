@@ -1,0 +1,208 @@
+{
+  "stage": "7B",
+  "generated_utc": "2026-11-19T18:58:51.440436+00:00",
+  "status": "PASS",
+  "checks_passed": 12,
+  "checks_total": 12,
+  "checks": [
+    {
+      "name": "Shared configuration loading and fairness",
+      "passed": true,
+      "details": "4 model refs share training settings; steps/epoch=432, total=8640"
+    },
+    {
+      "name": "Separate per-model output directories",
+      "passed": true,
+      "details": "[WindowsPath('C:/Users/Lenovo/Desktop/Image project/results/stage7/checkpoints/nafnet'), WindowsPath('C:/Users/Lenovo/Desktop/Image project/results/stage7/checkpoints/nafnet_sa'), WindowsPath('C:/Users/Lenovo/Desktop/Image project/results/stage7/checkpoints/nafnet_ca'), WindowsPath('C:/Users/Lenovo/Desktop/Image project/results/stage7/checkpoints/nafnet_sca')]"
+    },
+    {
+      "name": "Training and validation use stored non-test split",
+      "passed": true,
+      "details": "Train 1,725 pairs; held-out train validation 378 pairs; official test excluded"
+    },
+    {
+      "name": "Model selection and CPU/CUDA compatibility",
+      "passed": true,
+      "details": "['NAFNet:(1, 3, 32, 32) finite=True', 'NAFNet-SA:(1, 3, 32, 32) finite=True', 'NAFNet-CA:(1, 3, 32, 32) finite=True', 'NAFNet-SCA:(1, 3, 32, 32) finite=True']"
+    },
+    {
+      "name": "Configured AdamW optimizer creation",
+      "passed": true,
+      "details": "['NAFNet:AdamW lr=0.001 wd=0.001 betas=(0.9, 0.9)', 'NAFNet-SA:AdamW lr=0.001 wd=0.001 betas=(0.9, 0.9)', 'NAFNet-CA:AdamW lr=0.001 wd=0.001 betas=(0.9, 0.9)', 'NAFNet-SCA:AdamW lr=0.001 wd=0.001 betas=(0.9, 0.9)']"
+    },
+    {
+      "name": "Official-reference PSNRLoss and configurable alternative",
+      "passed": true,
+      "details": "PSNRLoss=-4.839607; Charbonnier factory available but not selected"
+    },
+    {
+      "name": "Step-based cosine schedule and continuous extension",
+      "passed": true,
+      "details": "starts=0.001, ends=1e-07, extended ending=1e-07, monotone"
+    },
+    {
+      "name": "Scheduler factory uses actual full-budget optimizer step count",
+      "passed": true,
+      "details": "8640 steps; min_lr=1e-07"
+    },
+    {
+      "name": "Validation loss, PSNR and SSIM calculations",
+      "passed": true,
+      "details": "identity PSNR=[120.00000001735356, 120.00000001735356]; SSIM=[1.0, 1.0]; perturbed SSIM=[0.9519850611686707, 0.9519877433776855]; validation={'validation_loss': -80.0, 'psnr': 120.00000001735356, 'ssim': 1.0, 'images': 2}"
+    },
+    {
+      "name": "Synthetic atomic checkpoint and resume restoration",
+      "passed": true,
+      "details": "weights/AdamW/scheduler/RNG restored; epoch=3, step=3; temp file cleaned"
+    },
+    {
+      "name": "Resume with explicit longer epoch budget",
+      "passed": true,
+      "details": "continued schedule total=20; current LR unchanged"
+    },
+    {
+      "name": "Deterministic seed setup",
+      "passed": true,
+      "details": "Python/NumPy/PyTorch/CUDA seeds configured; deterministic cuDNN; warn-only deterministic algorithms"
+    }
+  ],
+  "models": [
+    "NAFNet",
+    "NAFNet-SA",
+    "NAFNet-CA",
+    "NAFNet-SCA"
+  ],
+  "training_config": {
+    "schema_version": 1,
+    "project": "GoPro NAFNet four-model controlled experiment",
+    "seed": 42,
+    "deterministic": true,
+    "dataset_root": "GOPRO_Large",
+    "split_manifest": "data/splits/sequence_splits.json",
+    "train_split_key": "training_sequences",
+    "validation_split_key": "validation_sequences",
+    "official_test_access": false,
+    "batch_size": 4,
+    "patch_size": 256,
+    "num_workers": 0,
+    "pin_memory": true,
+    "persistent_workers": false,
+    "epochs": 20,
+    "optimizer": {
+      "type": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.001,
+      "betas": [
+        0.9,
+        0.9
+      ],
+      "eps": 1e-08
+    },
+    "loss": {
+      "type": "psnr",
+      "weight": 1.0,
+      "reduction": "mean",
+      "to_y": false,
+      "mse_epsilon": 1e-08
+    },
+    "scheduler": {
+      "type": "cosine_annealing_per_optimizer_step",
+      "minimum_learning_rate": 1e-07,
+      "warmup_steps": 0,
+      "total_steps": "epochs * ceil(training_pairs / batch_size)",
+      "extension_policy": "continue_from_current_lr_to_min_lr_over_new_remaining_steps",
+      "resolved_total_steps": 8640
+    },
+    "precision": "fp32",
+    "validation": {
+      "every_epochs": 1,
+      "batch_size": 1,
+      "metrics": [
+        "loss",
+        "psnr",
+        "ssim"
+      ],
+      "best_checkpoint_metric": "psnr",
+      "psnr_data_range": 1.0,
+      "ssim_data_range": 1.0,
+      "clip_predictions_for_metrics": true
+    },
+    "checkpointing": {
+      "save_latest_every_epochs": 1,
+      "save_best_on_validation_psnr": true,
+      "save_rng_state": true,
+      "resume_boundary": "epoch"
+    },
+    "output_root": "results/stage7/checkpoints",
+    "training_pairs": 1725,
+    "validation_pairs": 378,
+    "training_sequences": [
+      "GOPR0372_07_00",
+      "GOPR0372_07_01",
+      "GOPR0374_11_01",
+      "GOPR0374_11_02",
+      "GOPR0378_13_00",
+      "GOPR0379_11_00",
+      "GOPR0380_11_00",
+      "GOPR0384_11_01",
+      "GOPR0384_11_02",
+      "GOPR0384_11_03",
+      "GOPR0384_11_04",
+      "GOPR0385_11_00",
+      "GOPR0386_11_00",
+      "GOPR0857_11_00",
+      "GOPR0868_11_01",
+      "GOPR0868_11_02",
+      "GOPR0871_11_01",
+      "GOPR0881_11_00"
+    ],
+    "validation_sequences": [
+      "GOPR0374_11_00",
+      "GOPR0374_11_03",
+      "GOPR0477_11_00",
+      "GOPR0884_11_00"
+    ],
+    "model_name": "NAFNet",
+    "model_config": "configs/nafnet_gopro_width32.json"
+  },
+  "official_reference": {
+    "url": "https://github.com/megvii-research/NAFNet/blob/main/options/train/GoPro/NAFNet-width32.yml",
+    "loss_source": "https://raw.githubusercontent.com/megvii-research/NAFNet/main/basicsr/models/losses/losses.py",
+    "retained": [
+      "width-32 baseline architecture",
+      "AdamW lr=1e-3, weight_decay=1e-3, betas=(0.9,0.9)",
+      "PSNRLoss reduction mean, RGB",
+      "256x256 crop",
+      "batch size 4 per GPU/global on this single GPU",
+      "seed 42",
+      "cosine annealing concept"
+    ],
+    "adapted": [
+      "8 GPUs to one RTX 4050 GPU",
+      "200,000 iterations to 20 epochs / 8,640 optimizer steps from the saved 1,725-pair train split",
+      "official 4-worker loader to workers=0 with pinned memory, based on Stage 7A throughput/RAM",
+      "test-set validation to the persisted 378-pair held-out sequence validation split",
+      "iteration-based T_max=200,000 to exact total optimizer steps",
+      "periodic iteration validation to each epoch"
+    ],
+    "exact_reproduction_claim": false
+  },
+  "expected_training_time": {
+    "basis": "Stage 7A benchmark estimate, before validation/optimizer/checkpoint overhead",
+    "per_epoch_minutes": [
+      2.69,
+      2.98
+    ],
+    "twenty_epochs_hours": [
+      0.9,
+      0.99
+    ]
+  },
+  "limitations": [
+    "No NAFNet training, optimizer update, epoch, or validation pass was executed.",
+    "Checkpoint test used a tiny synthetic Linear module and a temporary checkpoint which was removed.",
+    "No official GoPro test images were opened or used for tuning.",
+    "Exact bitwise determinism is not guaranteed across all CUDA/PyTorch kernels/devices.",
+    "Stage 7A duration estimates are approximate and omit validation, optimizer and checkpoint overhead."
+  ]
+}

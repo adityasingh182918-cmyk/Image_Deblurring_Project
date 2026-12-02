@@ -1,0 +1,19 @@
+{
+  "status": "PREPARED_NOT_STARTED",
+  "created_utc": "2026-11-19T19:46:37.224676+00:00",
+  "training_started": true,
+  "configuration": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_sca_scratch_30ep_20261120_run01\\experiment_config.json",
+  "old_training_process_confirmed_stopped": true,
+  "pretrained_sca_checkpoint_found": false,
+  "old_latest_epochs": {
+    "NAFNet": 4,
+    "NAFNet-SA": 0,
+    "NAFNet-CA": 0,
+    "NAFNet-SCA": 0
+  },
+  "official_test_used": false,
+  "training_started_utc": "2026-11-19T20:01:04.782804+00:00",
+  "experiment_id": "nafnet_sca_scratch_30ep_20261120_run01",
+  "preflight": "PASS (13/13)",
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU"
+}

@@ -1,0 +1,234 @@
+{
+  "experiment_id": "nafnet_sa_gopro_30ep_run01",
+  "created_utc": "2026-11-26T21:01:25.932460+00:00",
+  "training_started": false,
+  "official_test_used": false,
+  "gpu_before": {
+    "utilization_percent": 10,
+    "memory_total_mib": 6141.0,
+    "memory_used_mib": 466.0,
+    "temperature_c": 39,
+    "power_w": 2.54
+  },
+  "ram_before": {
+    "total_bytes": 16944848896,
+    "available_bytes": 7717146624,
+    "load_percent": 54
+  },
+  "memory_preflight": {
+    "batch_shape": [
+      4,
+      3,
+      256,
+      256
+    ],
+    "prediction_shape": [
+      4,
+      3,
+      256,
+      256
+    ],
+    "finite_loss": true,
+    "finite_gradients": true,
+    "temporary_optimizer_step_performed": true,
+    "optimizer_state_entries": 736,
+    "peak_allocated_bytes": 4166076928,
+    "peak_reserved_bytes": 4682940416,
+    "free_after_step_bytes": 372047872,
+    "total_vram_bytes": 6438780928,
+    "minimum_free_headroom_bytes": 536870912,
+    "sample_pairs": [
+      "GOPR0372_07_00/000047",
+      "GOPR0372_07_00/000048",
+      "GOPR0372_07_00/000049",
+      "GOPR0372_07_00/000050"
+    ]
+  },
+  "gpu_after_preflight": {
+    "utilization_percent": 3,
+    "memory_total_mib": 6141.0,
+    "memory_used_mib": 781.0,
+    "temperature_c": 42,
+    "power_w": 31.41
+  },
+  "ram_after_preflight": {
+    "total_bytes": 16944848896,
+    "available_bytes": 6775717888,
+    "load_percent": 60
+  },
+  "checks": [
+    {
+      "check": "Clean independent experiment directory",
+      "status": "PASS",
+      "details": "No prior experiment outputs found; training will initialize from scratch"
+    },
+    {
+      "check": "NAFNet-SA architecture, attention placement, and parameter count",
+      "status": "PASS",
+      "details": {
+        "model": "NAFNetSA",
+        "input_channels": 3,
+        "output_channels": 3,
+        "width": 32,
+        "encoder_blocks": [
+          1,
+          1,
+          1,
+          28
+        ],
+        "middle_blocks": 1,
+        "decoder_blocks": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "nafblocks": 36,
+        "spatial_attention_modules": 36,
+        "kernel": 7,
+        "placement": "after_each_nafblock",
+        "parameters": 17115471,
+        "external_channel_attention_modules": []
+      }
+    },
+    {
+      "check": "Training configuration",
+      "status": "PASS",
+      "details": {
+        "epochs": 30,
+        "batch_size": 4,
+        "patch_size": 256,
+        "precision": "FP32",
+        "seed": 42,
+        "initialize_from": "scratch",
+        "optimizer": {
+          "type": "AdamW",
+          "learning_rate": 0.001,
+          "weight_decay": 0.001,
+          "betas": [
+            0.9,
+            0.9
+          ],
+          "eps": 1e-08
+        },
+        "loss": {
+          "type": "psnr",
+          "weight": 1.0,
+          "reduction": "mean",
+          "to_y": false,
+          "mse_epsilon": 1e-08
+        },
+        "scheduler": {
+          "type": "cosine_annealing_per_optimizer_step",
+          "minimum_learning_rate": 1e-07,
+          "warmup_steps": 0,
+          "steps_per_epoch": 432,
+          "total_steps": 12960
+        }
+      }
+    },
+    {
+      "check": "Dataset paths and sequence manifests",
+      "status": "PASS",
+      "details": "1,725 train / 378 validation / 1,111 official test; sequence sets disjoint; only physical train directory will be opened"
+    },
+    {
+      "check": "Available disk space",
+      "status": "PASS",
+      "details": {
+        "free_bytes": 132106833920,
+        "free_gib": 123.03407669067383,
+        "required_gib": 5
+      }
+    },
+    {
+      "check": "CUDA and target GPU",
+      "status": "PASS",
+      "details": {
+        "cuda_available": true,
+        "cuda_version": "12.6",
+        "gpu": "NVIDIA GeForce RTX 4050 Laptop GPU",
+        "total_vram_bytes": 6438780928
+      }
+    },
+    {
+      "check": "Baseline available GPU memory",
+      "status": "PASS",
+      "details": {
+        "free_bytes": 5319426048,
+        "total_bytes": 6438780928,
+        "minimum_free_bytes": 1073741824
+      }
+    },
+    {
+      "check": "Available system RAM",
+      "status": "PASS",
+      "details": {
+        "total_bytes": 16944848896,
+        "available_bytes": 7717146624,
+        "load_percent": 54
+      }
+    },
+    {
+      "check": "Real GoPro DataLoaders",
+      "status": "PASS",
+      "details": {
+        "train_pairs": 1725,
+        "train_batches": 432,
+        "validation_pairs": 378,
+        "quick_validation_pairs": 16,
+        "workers": 0,
+        "pin_memory": true,
+        "official_test_loader_created": false
+      }
+    },
+    {
+      "check": "AdamW and cosine scheduler",
+      "status": "PASS",
+      "details": {
+        "lr": 0.001,
+        "weight_decay": 0.001,
+        "betas": [
+          0.9,
+          0.9
+        ],
+        "total_steps": 12960,
+        "initial_lr": 0.001
+      }
+    },
+    {
+      "check": "Real-data FP32 forward/backward AdamW-step memory preflight",
+      "status": "FAIL",
+      "details": {
+        "batch_shape": [
+          4,
+          3,
+          256,
+          256
+        ],
+        "prediction_shape": [
+          4,
+          3,
+          256,
+          256
+        ],
+        "finite_loss": true,
+        "finite_gradients": true,
+        "temporary_optimizer_step_performed": true,
+        "optimizer_state_entries": 736,
+        "peak_allocated_bytes": 4166076928,
+        "peak_reserved_bytes": 4682940416,
+        "free_after_step_bytes": 372047872,
+        "total_vram_bytes": 6438780928,
+        "minimum_free_headroom_bytes": 536870912,
+        "sample_pairs": [
+          "GOPR0372_07_00/000047",
+          "GOPR0372_07_00/000048",
+          "GOPR0372_07_00/000049",
+          "GOPR0372_07_00/000050"
+        ]
+      }
+    }
+  ],
+  "status": "FAIL"
+}

@@ -1,0 +1,15 @@
+HTTP/1.1 200 OK
+date: Fri, 20 Nov 2026 00:42:16 GMT
+server: uvicorn
+content-disposition: attachment; filename="000001_deblurred.png"
+x-processing-time-seconds: 1.1275
+x-model-name: NAFNet-SCA
+x-device-used: NVIDIA GeForce RTX 4050 Laptop GPU
+x-inference-mode: full-resolution
+x-input-width: 1280
+x-input-height: 720
+x-output-width: 1280
+x-output-height: 720
+content-length: 936506
+content-type: image/png
+

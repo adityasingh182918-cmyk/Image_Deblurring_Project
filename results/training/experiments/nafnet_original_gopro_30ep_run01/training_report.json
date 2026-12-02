@@ -1,0 +1,1220 @@
+{
+  "status": "COMPLETED",
+  "experiment_id": "nafnet_original_gopro_30ep_run01",
+  "model": "Original NAFNet",
+  "architecture_config": "configs/nafnet_gopro_width32.json",
+  "initialization": "scratch",
+  "epochs_target": 30,
+  "epochs_completed": 30,
+  "global_step": 12960,
+  "training_pairs_per_epoch": 1725,
+  "training_batches_per_epoch": 432,
+  "configuration": {
+    "schema_version": 1,
+    "experiment_id": "nafnet_original_gopro_30ep_run01",
+    "model_name": "NAFNet",
+    "model_config": "configs/nafnet_gopro_width32.json",
+    "dataset_root": "GOPRO_Large",
+    "split_manifest": "data/splits/sequence_splits.json",
+    "training_split_key": "training_sequences",
+    "validation_split_key": "validation_sequences",
+    "official_test_access": false,
+    "seed": 42,
+    "deterministic": true,
+    "epochs": 30,
+    "batch_size": 4,
+    "patch_size": 256,
+    "precision": "FP32",
+    "device": "cuda",
+    "num_workers": 0,
+    "pin_memory": true,
+    "persistent_workers": false,
+    "drop_last": false,
+    "training_pairs": 1725,
+    "validation_pairs": 378,
+    "optimizer": {
+      "type": "AdamW",
+      "learning_rate": 0.001,
+      "weight_decay": 0.001,
+      "betas": [
+        0.9,
+        0.9
+      ],
+      "eps": 1e-08
+    },
+    "loss": {
+      "type": "psnr",
+      "weight": 1.0,
+      "reduction": "mean",
+      "to_y": false,
+      "mse_epsilon": 1e-08
+    },
+    "scheduler": {
+      "type": "cosine_annealing_per_optimizer_step",
+      "minimum_learning_rate": 1e-07,
+      "warmup_steps": 0,
+      "steps_per_epoch": 432,
+      "total_steps": 12960
+    },
+    "validation": {
+      "batch_size": 1,
+      "full_every_epochs": 5,
+      "full_validation_epochs": [
+        5,
+        10,
+        15,
+        20,
+        25,
+        30
+      ],
+      "quick_images": 16,
+      "quick_sampling": "4 deterministic pairs per validation sequence, seed 42; monitoring only",
+      "best_checkpoint_metric": "full_validation_psnr",
+      "metrics": [
+        "PSNRLoss",
+        "RGB PSNR",
+        "RGB SSIM"
+      ],
+      "metric_implementation": "src/training/metrics_optimized.py",
+      "metric_parity_report": "results/stage7/stage7c_gpu_metric_parity.json"
+    },
+    "checkpointing": {
+      "latest_each_completed_epoch": true,
+      "best_after_full_validation_only": true,
+      "save_optimizer_scheduler_rng": true,
+      "resume_boundary": "epoch"
+    },
+    "output_dir": "results/training/experiments/nafnet_original_gopro_30ep_run01",
+    "initialize_from": "scratch"
+  },
+  "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+  "started_utc": "2026-11-26T17:28:18.721681+00:00",
+  "total_runtime_seconds": 12331.647181199998,
+  "summed_epoch_duration_seconds": 12319.02092830001,
+  "summed_validation_seconds": 6018.271503800007,
+  "peak_allocated_gpu_bytes": 4206048256,
+  "peak_reserved_gpu_bytes": 5951717376,
+  "best_full_validation": {
+    "epoch": 30,
+    "validation_loss": -26.551598220905927,
+    "psnr": 26.555536618308412,
+    "ssim": 0.7979520330668757,
+    "images": 378
+  },
+  "checkpoint_latest": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_original_gopro_30ep_run01\\checkpoints\\latest.pth",
+  "checkpoint_best_full_validation_psnr": "C:\\Users\\Lenovo\\Desktop\\Image project\\results\\training\\experiments\\nafnet_original_gopro_30ep_run01\\checkpoints\\best_psnr.pth",
+  "official_test_used": false,
+  "training_history": [
+    {
+      "epoch": 1,
+      "global_step": 432,
+      "training_loss": -26.671364736142365,
+      "validation_kind": "quick",
+      "validation_loss": -24.90005362033844,
+      "validation_psnr": 24.901368737220764,
+      "validation_ssim": 0.7418922763317823,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -24.90005362033844,
+        "psnr": 24.901368737220764,
+        "ssim": 0.7418922763317823,
+        "images": 16
+      },
+      "learning_rate": 0.0009972612215893683,
+      "training_duration_seconds": 175.79040179999993,
+      "validation_duration_seconds": 10.799272000000201,
+      "epoch_duration_seconds": 186.58967380000013,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5833.0,
+        "temperature_c": 65,
+        "power_w": 63.04
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 3368267776,
+        "load_percent": 80
+      }
+    },
+    {
+      "epoch": 2,
+      "global_step": 864,
+      "training_loss": -27.133960905213286,
+      "validation_kind": "quick",
+      "validation_loss": -25.182662963867188,
+      "validation_psnr": 25.18326759338379,
+      "validation_ssim": 0.748941209167242,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.182662963867188,
+        "psnr": 25.18326759338379,
+        "ssim": 0.748941209167242,
+        "images": 16
+      },
+      "learning_rate": 0.0009890748929868663,
+      "training_duration_seconds": 212.4591201000003,
+      "validation_duration_seconds": 20.950448299999152,
+      "epoch_duration_seconds": 233.40956839999944,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5847.0,
+        "temperature_c": 61,
+        "power_w": 24.57
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 3703762944,
+        "load_percent": 78
+      }
+    },
+    {
+      "epoch": 3,
+      "global_step": 1296,
+      "training_loss": -27.247903407000113,
+      "validation_kind": "quick",
+      "validation_loss": -25.19278085231781,
+      "validation_psnr": 25.194504499435425,
+      "validation_ssim": 0.7493787128478289,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.19278085231781,
+        "psnr": 25.194504499435425,
+        "ssim": 0.7493787128478289,
+        "images": 16
+      },
+      "learning_rate": 0.000975530705321762,
+      "training_duration_seconds": 222.63484009999956,
+      "validation_duration_seconds": 26.53589319999992,
+      "epoch_duration_seconds": 249.17073329999948,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5895.0,
+        "temperature_c": 59,
+        "power_w": 22.89
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 3195179008,
+        "load_percent": 81
+      }
+    },
+    {
+      "epoch": 4,
+      "global_step": 1728,
+      "training_loss": -27.379363582445226,
+      "validation_kind": "quick",
+      "validation_loss": -25.297974944114685,
+      "validation_psnr": 25.30236291885376,
+      "validation_ssim": 0.7502251230180264,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.297974944114685,
+        "psnr": 25.30236291885376,
+        "ssim": 0.7502251230180264,
+        "images": 16
+      },
+      "learning_rate": 0.0009567770515484181,
+      "training_duration_seconds": 218.44117200000073,
+      "validation_duration_seconds": 30.998455700000704,
+      "epoch_duration_seconds": 249.43962770000144,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5759.0,
+        "temperature_c": 59,
+        "power_w": 25.27
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 3553415168,
+        "load_percent": 79
+      }
+    },
+    {
+      "epoch": 5,
+      "global_step": 2160,
+      "training_loss": -27.43915774690932,
+      "validation_kind": "full",
+      "validation_loss": -25.42084353310721,
+      "validation_psnr": 25.42260748242575,
+      "validation_ssim": 0.770983444319831,
+      "validation_images": 378,
+      "full_validation": {
+        "validation_loss": -25.42084353310721,
+        "psnr": 25.42260748242575,
+        "ssim": 0.770983444319831,
+        "images": 378
+      },
+      "quick_validation": null,
+      "learning_rate": 0.0009330194006220301,
+      "training_duration_seconds": 214.4326541999999,
+      "validation_duration_seconds": 774.767037399999,
+      "epoch_duration_seconds": 989.1996915999989,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5830.0,
+        "temperature_c": 56,
+        "power_w": 21.92
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 4048334848,
+        "load_percent": 76
+      }
+    },
+    {
+      "epoch": 6,
+      "global_step": 2592,
+      "training_loss": -27.38304977306421,
+      "validation_kind": "quick",
+      "validation_loss": -25.289010763168335,
+      "validation_psnr": 25.29019546508789,
+      "validation_ssim": 0.7502488233149052,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.289010763168335,
+        "psnr": 25.29019546508789,
+        "ssim": 0.7502488233149052,
+        "images": 16
+      },
+      "learning_rate": 0.0009045180463377549,
+      "training_duration_seconds": 221.66972580000038,
+      "validation_duration_seconds": 35.96254989999943,
+      "epoch_duration_seconds": 257.6322756999998,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5838.0,
+        "temperature_c": 59,
+        "power_w": 22.57
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 4226932736,
+        "load_percent": 75
+      }
+    },
+    {
+      "epoch": 7,
+      "global_step": 3024,
+      "training_loss": -27.548970931785693,
+      "validation_kind": "quick",
+      "validation_loss": -25.377472639083862,
+      "validation_psnr": 25.38017511367798,
+      "validation_ssim": 0.7494632583111525,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.377472639083862,
+        "psnr": 25.38017511367798,
+        "ssim": 0.7494632583111525,
+        "images": 16
+      },
+      "learning_rate": 0.0008715852554974232,
+      "training_duration_seconds": 216.57535169999937,
+      "validation_duration_seconds": 33.79049010000017,
+      "epoch_duration_seconds": 250.36584179999954,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5861.0,
+        "temperature_c": 59,
+        "power_w": 22.41
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 4664963072,
+        "load_percent": 72
+      }
+    },
+    {
+      "epoch": 8,
+      "global_step": 3456,
+      "training_loss": -27.532781966941943,
+      "validation_kind": "quick",
+      "validation_loss": -25.50365686416626,
+      "validation_psnr": 25.505470633506775,
+      "validation_ssim": 0.7514447215944529,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.50365686416626,
+        "psnr": 25.505470633506775,
+        "ssim": 0.7514447215944529,
+        "images": 16
+      },
+      "learning_rate": 0.0008345818466491111,
+      "training_duration_seconds": 211.46536050000032,
+      "validation_duration_seconds": 38.647712500000125,
+      "epoch_duration_seconds": 250.11307300000044,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5859.0,
+        "temperature_c": 59,
+        "power_w": 22.66
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 5429211136,
+        "load_percent": 67
+      }
+    },
+    {
+      "epoch": 9,
+      "global_step": 3888,
+      "training_loss": -27.62741133980129,
+      "validation_kind": "quick",
+      "validation_loss": -25.457135796546936,
+      "validation_psnr": 25.457938313484192,
+      "validation_ssim": 0.754216743633151,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.457135796546936,
+        "psnr": 25.457938313484192,
+        "ssim": 0.754216743633151,
+        "images": 16
+      },
+      "learning_rate": 0.0007939132368836219,
+      "training_duration_seconds": 208.8095372000007,
+      "validation_duration_seconds": 35.490186000000904,
+      "epoch_duration_seconds": 244.2997232000016,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5818.0,
+        "temperature_c": 58,
+        "power_w": 22.15
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 5460140032,
+        "load_percent": 67
+      }
+    },
+    {
+      "epoch": 10,
+      "global_step": 4320,
+      "training_loss": -27.62878605497056,
+      "validation_kind": "full",
+      "validation_loss": -25.61923722363023,
+      "validation_psnr": 25.620589917298975,
+      "validation_ssim": 0.7772045659009741,
+      "validation_images": 378,
+      "full_validation": {
+        "validation_loss": -25.61923722363023,
+        "psnr": 25.620589917298975,
+        "ssim": 0.7772045659009741,
+        "images": 378
+      },
+      "quick_validation": null,
+      "learning_rate": 0.000750025,
+      "training_duration_seconds": 207.7605739999999,
+      "validation_duration_seconds": 867.1804714000009,
+      "epoch_duration_seconds": 1074.9410454000008,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5696.0,
+        "temperature_c": 54,
+        "power_w": 21.12
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6897754112,
+        "load_percent": 59
+      }
+    },
+    {
+      "epoch": 11,
+      "global_step": 4752,
+      "training_loss": -27.771535568237304,
+      "validation_kind": "quick",
+      "validation_loss": -25.58922040462494,
+      "validation_psnr": 25.59219479560852,
+      "validation_ssim": 0.7587989661842585,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.58922040462494,
+        "psnr": 25.59219479560852,
+        "ssim": 0.7587989661842585,
+        "images": 16
+      },
+      "learning_rate": 0.0007033979847057463,
+      "training_duration_seconds": 207.99000270000033,
+      "validation_duration_seconds": 37.370359700000336,
+      "epoch_duration_seconds": 245.36036240000067,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5680.0,
+        "temperature_c": 57,
+        "power_w": 22.15
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6922678272,
+        "load_percent": 59
+      }
+    },
+    {
+      "epoch": 12,
+      "global_step": 5184,
+      "training_loss": -27.87670869799628,
+      "validation_kind": "quick",
+      "validation_loss": -25.59159278869629,
+      "validation_psnr": 25.59305238723755,
+      "validation_ssim": 0.7576407175511122,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.59159278869629,
+        "psnr": 25.59305238723755,
+        "ssim": 0.7576407175511122,
+        "images": 16
+      },
+      "learning_rate": 0.0006545430463377549,
+      "training_duration_seconds": 208.0402138999998,
+      "validation_duration_seconds": 37.62122509999972,
+      "epoch_duration_seconds": 245.66143899999952,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5698.0,
+        "temperature_c": 57,
+        "power_w": 23.16
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6936125440,
+        "load_percent": 59
+      }
+    },
+    {
+      "epoch": 13,
+      "global_step": 5616,
+      "training_loss": -27.834052807351817,
+      "validation_kind": "quick",
+      "validation_loss": -25.69447433948517,
+      "validation_psnr": 25.695529580116272,
+      "validation_ssim": 0.7595814447849989,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.69447433948517,
+        "psnr": 25.695529580116272,
+        "ssim": 0.7595814447849989,
+        "images": 16
+      },
+      "learning_rate": 0.0006039954498243387,
+      "training_duration_seconds": 208.73675170000024,
+      "validation_duration_seconds": 37.49597530000028,
+      "epoch_duration_seconds": 246.23272700000052,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5660.0,
+        "temperature_c": 57,
+        "power_w": 21.75
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6970077184,
+        "load_percent": 58
+      }
+    },
+    {
+      "epoch": 14,
+      "global_step": 6048,
+      "training_loss": -27.96317796016085,
+      "validation_kind": "quick",
+      "validation_loss": -25.582899928092957,
+      "validation_psnr": 25.58378505706787,
+      "validation_ssim": 0.7575996425002813,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.582899928092957,
+        "psnr": 25.58378505706787,
+        "ssim": 0.7575996425002813,
+        "images": 16
+      },
+      "learning_rate": 0.0005523090052106633,
+      "training_duration_seconds": 209.28300940000008,
+      "validation_duration_seconds": 37.65342430000055,
+      "epoch_duration_seconds": 246.93643370000063,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5698.0,
+        "temperature_c": 57,
+        "power_w": 21.67
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6954524672,
+        "load_percent": 58
+      }
+    },
+    {
+      "epoch": 15,
+      "global_step": 6480,
+      "training_loss": -27.918105087280274,
+      "validation_kind": "full",
+      "validation_loss": -25.82140861995636,
+      "validation_psnr": 25.823738188970655,
+      "validation_ssim": 0.7816642088391793,
+      "validation_images": 378,
+      "full_validation": {
+        "validation_loss": -25.82140861995636,
+        "psnr": 25.823738188970655,
+        "ssim": 0.7816642088391793,
+        "images": 378
+      },
+      "quick_validation": null,
+      "learning_rate": 0.0005000499999999999,
+      "training_duration_seconds": 209.14042930000141,
+      "validation_duration_seconds": 877.6706192000001,
+      "epoch_duration_seconds": 1086.8110485000016,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5670.0,
+        "temperature_c": 54,
+        "power_w": 21.52
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6640549888,
+        "load_percent": 60
+      }
+    },
+    {
+      "epoch": 16,
+      "global_step": 6912,
+      "training_loss": -28.13454786438873,
+      "validation_kind": "quick",
+      "validation_loss": -25.561201333999634,
+      "validation_psnr": 25.56186544895172,
+      "validation_ssim": 0.7565109506249428,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.561201333999634,
+        "psnr": 25.56186544895172,
+        "ssim": 0.7565109506249428,
+        "images": 16
+      },
+      "learning_rate": 0.00044779099478933673,
+      "training_duration_seconds": 207.59008859999994,
+      "validation_duration_seconds": 36.63508270000057,
+      "epoch_duration_seconds": 244.2251713000005,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5734.0,
+        "temperature_c": 57,
+        "power_w": 21.76
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6631649280,
+        "load_percent": 60
+      }
+    },
+    {
+      "epoch": 17,
+      "global_step": 7344,
+      "training_loss": -28.100385310960853,
+      "validation_kind": "quick",
+      "validation_loss": -25.757439017295837,
+      "validation_psnr": 25.759333968162537,
+      "validation_ssim": 0.7616843804717064,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.757439017295837,
+        "psnr": 25.759333968162537,
+        "ssim": 0.7616843804717064,
+        "images": 16
+      },
+      "learning_rate": 0.0003961045501756613,
+      "training_duration_seconds": 207.79891599999974,
+      "validation_duration_seconds": 38.72845570000027,
+      "epoch_duration_seconds": 246.5273717,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5725.0,
+        "temperature_c": 57,
+        "power_w": 22.77
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6704824320,
+        "load_percent": 60
+      }
+    },
+    {
+      "epoch": 18,
+      "global_step": 7776,
+      "training_loss": -28.242031528638755,
+      "validation_kind": "quick",
+      "validation_loss": -25.896048188209534,
+      "validation_psnr": 25.898617148399353,
+      "validation_ssim": 0.7657900843769312,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.896048188209534,
+        "psnr": 25.898617148399353,
+        "ssim": 0.7657900843769312,
+        "images": 16
+      },
+      "learning_rate": 0.00034555695366224505,
+      "training_duration_seconds": 208.79473560000042,
+      "validation_duration_seconds": 38.35699079999904,
+      "epoch_duration_seconds": 247.15172639999946,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5733.0,
+        "temperature_c": 57,
+        "power_w": 22.23
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6626496512,
+        "load_percent": 60
+      }
+    },
+    {
+      "epoch": 19,
+      "global_step": 8208,
+      "training_loss": -28.34700432818869,
+      "validation_kind": "quick",
+      "validation_loss": -25.846290111541748,
+      "validation_psnr": 25.8474702835083,
+      "validation_ssim": 0.7656509317457676,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -25.846290111541748,
+        "psnr": 25.8474702835083,
+        "ssim": 0.7656509317457676,
+        "images": 16
+      },
+      "learning_rate": 0.0002967020152942537,
+      "training_duration_seconds": 208.53891230000045,
+      "validation_duration_seconds": 37.93590129999939,
+      "epoch_duration_seconds": 246.47481359999983,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5667.0,
+        "temperature_c": 57,
+        "power_w": 22.17
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6737301504,
+        "load_percent": 60
+      }
+    },
+    {
+      "epoch": 20,
+      "global_step": 8640,
+      "training_loss": -28.39648393050484,
+      "validation_kind": "full",
+      "validation_loss": -26.097160596696156,
+      "validation_psnr": 26.09958713773697,
+      "validation_ssim": 0.7882647634183287,
+      "validation_images": 378,
+      "full_validation": {
+        "validation_loss": -26.097160596696156,
+        "psnr": 26.09958713773697,
+        "ssim": 0.7882647634183287,
+        "images": 378
+      },
+      "quick_validation": null,
+      "learning_rate": 0.0002500750000000001,
+      "training_duration_seconds": 220.62989509999898,
+      "validation_duration_seconds": 915.8183621999997,
+      "epoch_duration_seconds": 1136.4482572999987,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5714.0,
+        "temperature_c": 53,
+        "power_w": 20.91
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6943899648,
+        "load_percent": 59
+      }
+    },
+    {
+      "epoch": 21,
+      "global_step": 9072,
+      "training_loss": -28.497172104102976,
+      "validation_kind": "quick",
+      "validation_loss": -26.170185327529907,
+      "validation_psnr": 26.172693014144897,
+      "validation_ssim": 0.7716862224042416,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -26.170185327529907,
+        "psnr": 26.172693014144897,
+        "ssim": 0.7716862224042416,
+        "images": 16
+      },
+      "learning_rate": 0.0002061867631163781,
+      "training_duration_seconds": 207.31762720000006,
+      "validation_duration_seconds": 37.12740920000033,
+      "epoch_duration_seconds": 244.4450364000004,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5664.0,
+        "temperature_c": 58,
+        "power_w": 21.97
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6896410624,
+        "load_percent": 59
+      }
+    },
+    {
+      "epoch": 22,
+      "global_step": 9504,
+      "training_loss": -28.551477207791976,
+      "validation_kind": "quick",
+      "validation_loss": -26.174500346183777,
+      "validation_psnr": 26.176435828208923,
+      "validation_ssim": 0.7705532182008028,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -26.174500346183777,
+        "psnr": 26.176435828208923,
+        "ssim": 0.7705532182008028,
+        "images": 16
+      },
+      "learning_rate": 0.00016551815335088898,
+      "training_duration_seconds": 210.8796141999992,
+      "validation_duration_seconds": 36.957097200000135,
+      "epoch_duration_seconds": 247.83671139999933,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5706.0,
+        "temperature_c": 57,
+        "power_w": 22.2
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 7008563200,
+        "load_percent": 58
+      }
+    },
+    {
+      "epoch": 23,
+      "global_step": 9936,
+      "training_loss": -28.731433575395226,
+      "validation_kind": "quick",
+      "validation_loss": -26.299262285232544,
+      "validation_psnr": 26.300805687904358,
+      "validation_ssim": 0.7739688344299793,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -26.299262285232544,
+        "psnr": 26.300805687904358,
+        "ssim": 0.7739688344299793,
+        "images": 16
+      },
+      "learning_rate": 0.00012851474450257668,
+      "training_duration_seconds": 208.3858822000002,
+      "validation_duration_seconds": 37.145714600002975,
+      "epoch_duration_seconds": 245.53159680000317,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5664.0,
+        "temperature_c": 57,
+        "power_w": 21.62
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 7012265984,
+        "load_percent": 58
+      }
+    },
+    {
+      "epoch": 24,
+      "global_step": 10368,
+      "training_loss": -28.634448317375735,
+      "validation_kind": "quick",
+      "validation_loss": -26.426936984062195,
+      "validation_psnr": 26.428852438926697,
+      "validation_ssim": 0.777189277112484,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -26.426936984062195,
+        "psnr": 26.428852438926697,
+        "ssim": 0.777189277112484,
+        "images": 16
+      },
+      "learning_rate": 9.558195366224507e-05,
+      "training_duration_seconds": 209.63765309999872,
+      "validation_duration_seconds": 37.365848900000856,
+      "epoch_duration_seconds": 247.00350199999957,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5652.0,
+        "temperature_c": 57,
+        "power_w": 23.58
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 7119101952,
+        "load_percent": 57
+      }
+    },
+    {
+      "epoch": 25,
+      "global_step": 10800,
+      "training_loss": -28.875742244996886,
+      "validation_kind": "full",
+      "validation_loss": -26.434690026379133,
+      "validation_psnr": 26.437382511360934,
+      "validation_ssim": 0.7956908059813989,
+      "validation_images": 378,
+      "full_validation": {
+        "validation_loss": -26.434690026379133,
+        "psnr": 26.437382511360934,
+        "ssim": 0.7956908059813989,
+        "images": 378
+      },
+      "quick_validation": null,
+      "learning_rate": 6.708059937796987e-05,
+      "training_duration_seconds": 208.07285430000047,
+      "validation_duration_seconds": 881.8443841999979,
+      "epoch_duration_seconds": 1089.9172384999983,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5702.0,
+        "temperature_c": 55,
+        "power_w": 21.22
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 7056617472,
+        "load_percent": 58
+      }
+    },
+    {
+      "epoch": 26,
+      "global_step": 11232,
+      "training_loss": -28.71577991319739,
+      "validation_kind": "quick",
+      "validation_loss": -26.46302568912506,
+      "validation_psnr": 26.46528697013855,
+      "validation_ssim": 0.7792185135185719,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -26.46302568912506,
+        "psnr": 26.46528697013855,
+        "ssim": 0.7792185135185719,
+        "images": 16
+      },
+      "learning_rate": 4.332294845158164e-05,
+      "training_duration_seconds": 207.87489480000295,
+      "validation_duration_seconds": 37.7627433000016,
+      "epoch_duration_seconds": 245.63763810000455,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5652.0,
+        "temperature_c": 57,
+        "power_w": 21.55
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 7060115456,
+        "load_percent": 58
+      }
+    },
+    {
+      "epoch": 27,
+      "global_step": 11664,
+      "training_loss": -28.88595286714858,
+      "validation_kind": "quick",
+      "validation_loss": -26.5169677734375,
+      "validation_psnr": 26.51962983608246,
+      "validation_ssim": 0.7803956978023052,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -26.5169677734375,
+        "psnr": 26.51962983608246,
+        "ssim": 0.7803956978023052,
+        "images": 16
+      },
+      "learning_rate": 2.456929467823799e-05,
+      "training_duration_seconds": 211.99520050000137,
+      "validation_duration_seconds": 37.71010770000066,
+      "epoch_duration_seconds": 249.70530820000204,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5699.0,
+        "temperature_c": 57,
+        "power_w": 23.39
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6820880384,
+        "load_percent": 59
+      }
+    },
+    {
+      "epoch": 28,
+      "global_step": 12096,
+      "training_loss": -28.997207557567652,
+      "validation_kind": "quick",
+      "validation_loss": -26.57429575920105,
+      "validation_psnr": 26.577191591262817,
+      "validation_ssim": 0.7814944311976433,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -26.57429575920105,
+        "psnr": 26.577191591262817,
+        "ssim": 0.7814944311976433,
+        "images": 16
+      },
+      "learning_rate": 1.1025107013133847e-05,
+      "training_duration_seconds": 208.1727527999974,
+      "validation_duration_seconds": 37.50430150000102,
+      "epoch_duration_seconds": 245.67705429999842,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5671.0,
+        "temperature_c": 58,
+        "power_w": 21.85
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6900203520,
+        "load_percent": 59
+      }
+    },
+    {
+      "epoch": 29,
+      "global_step": 12528,
+      "training_loss": -28.782726198279338,
+      "validation_kind": "quick",
+      "validation_loss": -26.574954867362976,
+      "validation_psnr": 26.577711701393127,
+      "validation_ssim": 0.7815577052533627,
+      "validation_images": 16,
+      "full_validation": null,
+      "quick_validation": {
+        "validation_loss": -26.574954867362976,
+        "psnr": 26.577711701393127,
+        "ssim": 0.7815577052533627,
+        "images": 16
+      },
+      "learning_rate": 2.8387784106317685e-06,
+      "training_duration_seconds": 214.5551056000004,
+      "validation_duration_seconds": 37.041770100000576,
+      "epoch_duration_seconds": 251.59687570000096,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5714.0,
+        "temperature_c": 57,
+        "power_w": 23.26
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 6920695808,
+        "load_percent": 59
+      }
+    },
+    {
+      "epoch": 30,
+      "global_step": 12960,
+      "training_loss": -29.050839439060375,
+      "validation_kind": "full",
+      "validation_loss": -26.551598220905927,
+      "validation_psnr": 26.555536618308412,
+      "validation_ssim": 0.7979520330668757,
+      "validation_images": 378,
+      "full_validation": {
+        "validation_loss": -26.551598220905927,
+        "psnr": 26.555536618308412,
+        "ssim": 0.7979520330668757,
+        "images": 378
+      },
+      "quick_validation": null,
+      "learning_rate": 1e-07,
+      "training_duration_seconds": 207.2761477999993,
+      "validation_duration_seconds": 867.4032143000004,
+      "epoch_duration_seconds": 1074.6793620999997,
+      "training_pairs": 1725,
+      "training_batches": 432,
+      "peak_allocated_gpu_bytes": 4206048256,
+      "peak_reserved_gpu_bytes": 5951717376,
+      "gpu_at_epoch_end": {
+        "utilization_percent": 100,
+        "memory_total_mib": 6141.0,
+        "memory_used_mib": 5672.0,
+        "temperature_c": 54,
+        "power_w": 21.76
+      },
+      "ram_at_epoch_end": {
+        "total_bytes": 16944848896,
+        "available_bytes": 7266353152,
+        "load_percent": 57
+      }
+    }
+  ],
+  "errors": []
+}

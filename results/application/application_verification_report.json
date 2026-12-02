@@ -1,0 +1,45 @@
+{
+  "snapshot_local": "2026-11-20 06:12 Asia/Calcutta",
+  "status": {
+    "root": "PASS",
+    "health": "PASS",
+    "model_status": "PASS",
+    "upload_and_api_prediction": "PASS",
+    "png_output": "PASS",
+    "dimension_preservation": "PASS",
+    "actual_gpu_inference": "PASS",
+    "http_download_response": "PASS",
+    "visible_browser_acceptance": "NOT_TESTED",
+    "tiled_inference": "NOT_TESTED"
+  },
+  "base_url": "http://127.0.0.1:8017",
+  "api_server": {"status": "RUNNING", "port": 8017},
+  "port_8000_note": "Port 8000 belongs to an unrelated local service and was left untouched.",
+  "prediction": {
+    "input": "GOPRO_Large/train/GOPR0374_11_00/blur/000001.png",
+    "split": "validation",
+    "official_test_used": false,
+    "http_status": 200,
+    "model": "NAFNet-SCA",
+    "checkpoint": "results/training/experiments/nafnet_sca_final_20261120_run02/checkpoints/best_psnr.pth",
+    "checkpoint_epoch": 30,
+    "global_step": 12960,
+    "device": "NVIDIA GeForce RTX 4050 Laptop GPU",
+    "inference_mode": "full-resolution",
+    "processing_seconds": 1.1275,
+    "input_dimensions": [1280, 720],
+    "output_dimensions": [1280, 720],
+    "output_file": "results/application/nafnet_sca_validation_sample_restored_epoch30.png",
+    "output_bytes": 936506,
+    "output_format": "PNG",
+    "pixel_values_changed": true
+  },
+  "source_checks": {
+    "frontend_javascript_syntax": "PASS",
+    "backend_python_syntax": "PASS",
+    "checkpoint_strict_sca_load_and_cuda_inference": "PASS"
+  },
+  "browser_test_blocker": "Visible browser automation was not run: both the Windows computer-use and node_repl runtimes failed initialization with 'failed to write kernel assets: The system cannot find the path specified (os error 3)'.",
+  "quality_note": "A single validation-image inference confirms functioning pipeline only; no general quality guarantee is made.",
+  "server_after_test": "Left running on 127.0.0.1:8017 for demonstration."
+}

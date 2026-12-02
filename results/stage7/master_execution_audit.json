@@ -1,0 +1,78 @@
+{
+  "created_utc": "2026-11-19T21:25:07.053849+00:00",
+  "git_repository": false,
+  "git_status": "unavailable: project root has no .git directory",
+  "checkpoint_inventory": [
+    {
+      "path": "results/training/nafnet/latest.pt",
+      "architecture": "NAFNet",
+      "epoch": 4,
+      "global_step": 1728,
+      "best_validation_psnr_db": 25.385967661362717,
+      "optimizer_state_present": true,
+      "scheduler_state_present": true,
+      "model_parameter_tensors": 664,
+      "state_matches_other_checkpoint": "same payload epoch/step/PSNR as best_psnr.pt"
+    },
+    {
+      "path": "results/training/nafnet/best_psnr.pt",
+      "architecture": "NAFNet",
+      "epoch": 4,
+      "global_step": 1728,
+      "best_validation_psnr_db": 25.385967661362717,
+      "optimizer_state_present": true,
+      "scheduler_state_present": true,
+      "model_parameter_tensors": 664
+    }
+  ],
+  "checkpoint_compatibility": {
+    "original_nafnet_weights_strictly_load_into_sca_backbone": true,
+    "loaded_backbone_keys": 664,
+    "attention_gates": 36,
+    "attention_state_key_count": 216,
+    "attention_keys_in_baseline": 0,
+    "new_attention_parameter_count": 288184,
+    "baseline_optimizer_scheduler_reused": false
+  },
+  "previous_sca_scratch_experiment": {
+    "id": "nafnet_sca_scratch_30ep_20261120_run01",
+    "status": "STOPPED by user instruction",
+    "completed_epochs": 0,
+    "checkpoint_created": false,
+    "official_test_used": false,
+    "preserved": true
+  },
+  "new_final_experiment": {
+    "id": "nafnet_sca_final_20261120_run02",
+    "status": "PREPARED; training not started in launcher",
+    "path": "results/training/experiments/nafnet_sca_final_20261120_run02",
+    "target_epochs": 30,
+    "batch_size": 4,
+    "patch_size": 256,
+    "precision": "FP32",
+    "training_pairs": 1725,
+    "validation_pairs": 378,
+    "official_test_pairs": 1111,
+    "test_used": false,
+    "full_validation_milestones": [
+      5,
+      10,
+      15,
+      20,
+      25,
+      30
+    ],
+    "quick_subset_per_epoch": 16,
+    "warm_start": "NAFNet baseline backbone; attention fresh"
+  },
+  "application": {
+    "fastapi": "0.165.0",
+    "uvicorn": "0.54.0",
+    "python_multipart": "0.0.34",
+    "checkpoint_required_for_prediction": true,
+    "trained_sca_checkpoint_available": false
+  },
+  "validation_parity_report": "results/stage7/stage7c_gpu_metric_parity.json",
+  "dataloader_benchmark_report": "results/stage7/stage7c_dataloader_benchmark.json",
+  "official_test_used": false
+}
