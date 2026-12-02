@@ -1,0 +1,34 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#111827">
+  <title>AI Image Deblurring System</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <header class="topbar"><div class="brand-mark">D</div><div><div class="eyebrow">IMAGE RESTORATION STUDIO</div><h1>AI Image Deblurring System</h1></div><span id="model-pill" class="pill checking">Checking model…</span></header>
+    <section class="hero"><p class="eyebrow">POWERED BY NAFNET-SCA</p><h2>Bring a blurred photo back into focus.</h2><p class="lede">Upload a JPG or PNG to restore it with the trained model. Your original file stays on your device.</p></section>
+    <section id="notice" class="notice" role="status" hidden></section>
+    <section class="workspace">
+      <div class="controls">
+        <label id="dropzone" class="dropzone" for="file-input">
+          <input id="file-input" type="file" accept="image/jpeg,image/png,.jpg,.jpeg,.png">
+          <span class="upload-icon">↑</span><strong>Drop your image here</strong><span>or browse your computer</span><span class="file-note">JPG, JPEG or PNG · Up to 30 MB</span>
+        </label>
+        <div class="file-row"><span id="file-name">No image selected</span><span id="dimensions"></span></div>
+        <div class="actions"><button id="restore" class="primary" disabled>Deblur image <span aria-hidden="true">→</span></button><button id="reset" class="secondary" disabled>Clear</button></div>
+        <div id="progress" class="progress" hidden><span class="spinner"></span><span>Restoring at full resolution…</span></div>
+      </div>
+      <div class="results">
+        <article class="image-card"><div class="card-head"><h3>Original</h3><span class="tag">INPUT</span></div><div class="preview empty" id="original-box"><div class="empty-state">Your selected image appears here</div><img id="original" alt="Original uploaded image" hidden></div><div class="image-meta" id="original-meta">No image loaded</div></article>
+        <article class="image-card"><div class="card-head"><h3>Restored</h3><span class="tag restored-tag">NAFNET-SCA</span></div><div class="preview empty" id="restored-box"><div class="empty-state">Your restored result appears here</div><img id="restored" alt="NAFNet-SCA restored image" hidden></div><div class="image-meta" id="result-meta">Waiting for an image</div></article>
+      </div>
+      <div class="download-row"><p id="result-details">Upload a photo to get started.</p><a id="download" class="download disabled" aria-disabled="true">Download restored PNG <span>↓</span></a></div>
+    </section>
+    <footer><span>NAFNet-SCA · GoPro motion deblurring</span><span>Reference metrics require a matching sharp image.</span></footer>
+  </main>
+  <script src="/static/app.js" defer></script>
+</body>
+</html>

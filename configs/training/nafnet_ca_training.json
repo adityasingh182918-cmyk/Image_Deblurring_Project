@@ -1,0 +1,1 @@
+{"model_name":"NAFNet-CA","model_config":"configs/nafnet_gopro_width32_ca.json","output_dir":"results/stage7/checkpoints/nafnet_ca","common_config":"configs/training/common_training.json"}

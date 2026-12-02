@@ -1,0 +1,23 @@
+﻿.venv/
+venv/
+__pycache__/
+*.pyc
+.env
+*.log
+
+# Datasets
+/data/
+/datasett/
+/GOPRO_Large/
+**/GOPRO_Large/
+
+# Model checkpoints
+*.pth
+*.pt
+*.ckpt
+*.safetensors
+
+# Temporary files
+.ipynb_checkpoints/
+.DS_Store
+Thumbs.db

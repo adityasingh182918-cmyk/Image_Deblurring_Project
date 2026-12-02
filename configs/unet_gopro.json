@@ -1,0 +1,23 @@
+{
+  "model_name": "U-Net",
+  "input_channels": 3,
+  "output_channels": 3,
+  "encoder_channels": [64, 128, 256, 512],
+  "bottleneck_channels": 1024,
+  "encoder_stages": 4,
+  "decoder_stages": 4,
+  "convolution_block": "Conv2d(3x3)-BatchNorm2d-ReLU repeated twice",
+  "downsampling": "MaxPool2d(2x2, stride 2)",
+  "upsampling": "ConvTranspose2d(2x2, stride 2)",
+  "skip_connections": "Concatenate encoder features with matching decoder features",
+  "output_layer": "Conv2d(1x1, 3 channels)",
+  "padding_factor": 16,
+  "dataset_root": "GOPRO_Large",
+  "dataset_config_reference": "configs/training/common_training.json",
+  "split_manifest": "data/splits/sequence_splits.json",
+  "training_patch_size": 256,
+  "batch_size": 4,
+  "precision": "FP32",
+  "normalization": "RGB float32 tensors scaled to [0, 1] by src/data/transforms.py",
+  "training_enabled": false
+}

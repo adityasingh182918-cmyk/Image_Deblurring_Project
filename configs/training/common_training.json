@@ -1,0 +1,55 @@
+{
+  "schema_version": 1,
+  "project": "GoPro NAFNet four-model controlled experiment",
+  "seed": 42,
+  "deterministic": true,
+  "dataset_root": "GOPRO_Large",
+  "split_manifest": "data/splits/sequence_splits.json",
+  "train_split_key": "training_sequences",
+  "validation_split_key": "validation_sequences",
+  "official_test_access": false,
+  "batch_size": 4,
+  "patch_size": 256,
+  "num_workers": 0,
+  "pin_memory": true,
+  "persistent_workers": false,
+  "epochs": 20,
+  "optimizer": {
+    "type": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.001,
+    "betas": [0.9, 0.9],
+    "eps": 1e-8
+  },
+  "loss": {
+    "type": "psnr",
+    "weight": 1.0,
+    "reduction": "mean",
+    "to_y": false,
+    "mse_epsilon": 1e-8
+  },
+  "scheduler": {
+    "type": "cosine_annealing_per_optimizer_step",
+    "minimum_learning_rate": 1e-7,
+    "warmup_steps": 0,
+    "total_steps": "epochs * ceil(training_pairs / batch_size)",
+    "extension_policy": "continue_from_current_lr_to_min_lr_over_new_remaining_steps"
+  },
+  "precision": "fp32",
+  "validation": {
+    "every_epochs": 1,
+    "batch_size": 1,
+    "metrics": ["loss", "psnr", "ssim"],
+    "best_checkpoint_metric": "psnr",
+    "psnr_data_range": 1.0,
+    "ssim_data_range": 1.0,
+    "clip_predictions_for_metrics": true
+  },
+  "checkpointing": {
+    "save_latest_every_epochs": 1,
+    "save_best_on_validation_psnr": true,
+    "save_rng_state": true,
+    "resume_boundary": "epoch"
+  },
+  "output_root": "results/stage7/checkpoints"
+}

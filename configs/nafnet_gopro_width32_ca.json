@@ -1,0 +1,17 @@
+{
+  "model": "NAFNet-CA",
+  "reference": "https://github.com/megvii-research/NAFNet/blob/main/options/train/GoPro/NAFNet-width32.yml",
+  "input_channels": 3,
+  "output_channels": 3,
+  "width": 32,
+  "encoder_blocks": [1, 1, 1, 28],
+  "middle_blocks": 1,
+  "decoder_blocks": [1, 1, 1, 1],
+  "dw_expand": 2,
+  "ffn_expand": 2,
+  "dropout_rate": 0.0,
+  "channel_attention_enabled": true,
+  "attention_type": "se",
+  "reduction_ratio": 16,
+  "attention_placement": "after_each_nafblock"
+}

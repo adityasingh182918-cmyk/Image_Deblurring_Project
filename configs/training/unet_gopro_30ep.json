@@ -1,0 +1,61 @@
+{
+  "schema_version": 1,
+  "experiment_id": "unet_gopro_30ep_run01",
+  "model_name": "U-Net",
+  "model_config": "configs/unet_gopro.json",
+  "dataset_root": "GOPRO_Large",
+  "split_manifest": "data/splits/sequence_splits.json",
+  "training_split_key": "training_sequences",
+  "validation_split_key": "validation_sequences",
+  "official_test_access": false,
+  "seed": 42,
+  "deterministic": true,
+  "epochs": 30,
+  "batch_size": 4,
+  "patch_size": 256,
+  "precision": "FP32",
+  "num_workers": 0,
+  "pin_memory": true,
+  "persistent_workers": false,
+  "drop_last": false,
+  "optimizer": {
+    "type": "AdamW",
+    "learning_rate": 0.001,
+    "weight_decay": 0.001,
+    "betas": [0.9, 0.9],
+    "eps": 1e-8
+  },
+  "loss": {
+    "type": "psnr",
+    "weight": 1.0,
+    "reduction": "mean",
+    "to_y": false,
+    "mse_epsilon": 1e-8
+  },
+  "scheduler": {
+    "type": "cosine_annealing_per_optimizer_step",
+    "minimum_learning_rate": 1e-7,
+    "warmup_steps": 0,
+    "steps_per_epoch": 432,
+    "total_steps": 12960
+  },
+  "validation": {
+    "batch_size": 1,
+    "full_every_epochs": 5,
+    "full_validation_epochs": [5, 10, 15, 20, 25, 30],
+    "quick_images": 16,
+    "quick_sampling": "4 fixed images per validation sequence; monitoring only",
+    "best_checkpoint_metric": "full_validation_psnr",
+    "metrics": ["PSNRLoss", "RGB PSNR", "RGB SSIM"],
+    "metric_implementation": "src/training/metrics_optimized.py",
+    "metric_parity_report": "results/stage7/stage7c_gpu_metric_parity.json"
+  },
+  "checkpointing": {
+    "latest_each_completed_epoch": true,
+    "best_after_full_validation_only": true,
+    "save_optimizer_scheduler_rng": true,
+    "resume_boundary": "epoch"
+  },
+  "output_dir": "results/training/experiments/unet_gopro_30ep_run01",
+  "initialize_from": "scratch"
+}
